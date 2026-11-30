@@ -451,6 +451,7 @@ Routes/Pages: `POST /api/cards/<id>/comments`, `GET /api/cards/<id>/comments`, `
 15. WHERE the `card_assigned` trigger is introduced in a later version, WHEN a Card is assigned to a user other than the acting user, THE Notification_Service SHALL create one unread Notification of type `card_assigned` for the Assignee **[Inactive; deferred, OD-04]**.
 16. WHILE the unread Notification count is greater than 0, THE Notification_Bell SHALL display that count in a badge.
 17. WHILE the unread Notification count is 0, THE Notification_Bell SHALL hide the badge.
+18. WHEN a signed-in user opens `/boards/<board_id>?card=<card_id>` (the link target of a Notification, a search result, and a My Tasks row, design D-03), THE Frontend SHALL open the Card_Detail_Modal of that Card, and WHEN the user closes the modal, THE Frontend SHALL remove the `card` parameter from the URL and keep every other parameter.
 
 #### Validation Rules
 

@@ -594,3 +594,23 @@
 - **Affected design components:** `useNotifications`, `NotificationBell`.
 - **Affected tasks:** 17.4, 18.2, new 24.1.
 - **Not run:** the fix is not deployed, so the live site keeps the old behavior until the next Vercel deploy. The Playwright check ran against a local stack (Next dev server, local `sevy_test` database), not the production URL.
+
+## V14 - 2026-12-01
+**Prompt**: Bug 2 of the project sweep: the `?card=<id>` deep link used by the notification bell, search results and My Tasks opens the Board but never the Card. Fix it with a regression test, a CHANGELOG entry and a VIOLATIONS entry.
+**Before** (V13): D-03 and FE-28 fixed the link target `/boards/<board_id>?card=<card_id>`, and three components produced it, but `app/boards/[id]/page.tsx` read only `invite` and no criterion said what the link must open. Measured on the live site: after a notification click the URL ended in `?card=<id>` and no dialog appeared.
+**After** (V14): `useCardDetailModal` opens the Card Detail Modal of the matching Card and removes only `card` when the modal closes. New criterion R9.18 states the behavior. Jest: `CardItem.test.tsx` 2 of 4 fail on the old code, all pass with the fix. Playwright `e2e/deep-link.spec.ts`: 3 of 3 fail on the old code, 3 of 3 pass with the fix (local stack).
+### Changes
+- **Specification changes:** `requirements.md` Requirement 9, new criterion 18 (appended, no renumbering).
+- **Design changes:** `design.md` hooks list adds `useCardDetailModal`; Requirement 9 traceability row adds R9.18.
+- **Guideline changes:** `frontend.md` FE-28 RULE and VERIFY, FE-05 hook list. `structure.md` section 1 hook list.
+- **Task changes:** new task 24.2 (T-82); coverage row R9.18.
+- **Implementation changes:** new `frontend/hooks/useCardDetailModal.ts`; `frontend/components/card/CardItem.tsx`; tests `useCardDetailModal.test.tsx`, `CardItem.test.tsx`, `guest-mode.test.tsx` (mock adds `useSearchParams`); `frontend/e2e/deep-link.spec.ts`.
+- **Bug fixes:** deep link opens no Card (V-15 in `guidelines/VIOLATIONS.md`).
+- **Breaking changes:** none.
+### Reason
+- Notifications, search and My Tasks all point at the Card. Without the modal, the user has to find the Card on the Board by hand.
+### Impact
+- **Affected requirements:** new R9.18; R9.6 (link target), R10 search results, R18 My Tasks rows use the same link.
+- **Affected design components:** D-03, `CardItem`, `useCardDetailModal`.
+- **Affected tasks:** new 24.2.
+- **Not run:** not deployed; the Playwright check ran against the local stack, not the production URL.

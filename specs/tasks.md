@@ -492,6 +492,11 @@ This plan implements Sevy from requirements.md (V11) and design.md (D-01 and D-0
     - Jest: 1 call on mount, none more at 29 999 ms, one more at 30 000 ms, count shown right after mount. Playwright `e2e/notifications.spec.ts`: the badge shows `1` at page load without waiting for the poll.
     - Files: frontend/hooks/useNotifications.ts, frontend/__tests__/useNotifications.test.tsx, frontend/e2e/notifications.spec.ts, frontend/e2e/helpers/seed.ts, frontend/e2e/helpers/api.ts
     - _Requirements: 9.14, 9.16_
+- [x] 24.2 Open the Card Detail Modal from the `?card=` deep link (T-82)
+    - `hooks/useCardDetailModal.ts` opens the modal when `card` equals the Card id (also after a soft navigation) and removes only `card` on close; `CardItem` uses it (R9.18, D-03, FE-28).
+    - Jest: `useCardDetailModal.test.tsx` (8 tests), `CardItem.test.tsx` (4 tests). Playwright `e2e/deep-link.spec.ts`: notification click, direct URL with close and reload, search result opened twice.
+    - Files: frontend/hooks/useCardDetailModal.ts, frontend/components/card/CardItem.tsx, frontend/__tests__/useCardDetailModal.test.tsx, frontend/__tests__/CardItem.test.tsx, frontend/__tests__/guest-mode.test.tsx, frontend/e2e/deep-link.spec.ts
+    - _Requirements: 9.18_
 ## Notes
 
 - Requirement 28 mapping: every service function has at least one success and one failure test (R28.1, tasks 5.2, 6.2, 8.5, 9.2, 10.10, 11.5, 12.2, 13.2, 14.3); comments tests cover 201, 400, 401 and 403 (R28.2, task 12.2); RTL tests cover BaseButton, BaseBadge, BaseModal, useDragAndDrop, useNotifications and useDebouncedValue (R28.3, tasks 17.1, 17.2, 17.4, 17.5). Nothing here was run.
@@ -863,6 +868,12 @@ This plan implements Sevy from requirements.md (V11) and design.md (D-01 and D-0
       "tasks": [
         "24.1"
       ]
+    },
+    {
+      "id": 55,
+      "tasks": [
+        "24.2"
+      ]
     }
   ]
 }
@@ -1053,6 +1064,7 @@ Generated from requirements.md by script. A cell lists task numbers (Kiro checkl
 | R9.15 | - | Depends on a user decision (Deferred by OD-04; no task implements it) |
 | R9.16 | 18.2, 24.1 | - |
 | R9.17 | 18.2 | - |
+| R9.18 | 24.2 | - |
 | R10.1 | 10.8, 10.10 | - |
 | R10.2 | 10.8, 10.10 | - |
 | R10.3 | 10.8, 10.10 | - |

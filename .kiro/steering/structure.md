@@ -59,7 +59,7 @@ sevy/
 │   │   ├── notifications/     NotificationBell.tsx
 │   │   └── layout/            Header.tsx
 │   ├── context/               AuthContext.tsx
-│   ├── hooks/                 useDragAndDrop.ts  useNotifications.ts  useErrorHandler.ts  useDebouncedValue.ts  useCardSearch.ts  useModalBehavior.ts
+│   ├── hooks/                 useDragAndDrop.ts  useNotifications.ts  useErrorHandler.ts  useDebouncedValue.ts  useCardSearch.ts  useModalBehavior.ts  useCardDetailModal.ts
 │   ├── lib/                   apiClient.ts  errors.ts  toast.ts  ordering.ts
 │   ├── types/                 api.ts
 │   ├── __tests__/             mirrors components/shared/ and hooks/

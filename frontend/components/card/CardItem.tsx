@@ -8,6 +8,7 @@ import BaseBadge from '@/components/shared/BaseBadge';
 import CardDragHandle from '@/components/board/CardDragHandle';
 import CardDetailModal from '@/components/card/CardDetailModal';
 import CardForm from '@/components/card/CardForm';
+import { useCardDetailModal } from '@/hooks/useCardDetailModal';
 import type { Card, TeamMember } from '@/types/api';
 
 interface Props {
@@ -35,7 +36,7 @@ export default function CardItem({
   onUpdated,
   onDeleted,
 }: Props) {
-  const [showDetail, setShowDetail] = useState(false);
+  const { isOpen: showDetail, open: openDetail, close: closeDetail } = useCardDetailModal(card.id);
   const [showEdit, setShowEdit] = useState(false);
   const isDragging = draggingCardId === card.id;
 
@@ -52,7 +53,7 @@ export default function CardItem({
             <BaseButton
               variant="secondary"
               className="w-full justify-start bg-transparent px-0 py-0 text-left font-medium text-gray-800 hover:bg-transparent hover:underline"
-              onClick={() => setShowDetail(true)}
+              onClick={openDetail}
             >
               {card.title}
             </BaseButton>
@@ -81,9 +82,9 @@ export default function CardItem({
           card={card}
           isReadOnly={isReadOnly}
           isAdmin={isAdmin}
-          onClose={() => setShowDetail(false)}
-          onUpdated={(c) => { onUpdated(c); setShowDetail(false); }}
-          onDeleted={() => { onDeleted(card.id); setShowDetail(false); }}
+          onClose={closeDetail}
+          onUpdated={(c) => { onUpdated(c); closeDetail(); }}
+          onDeleted={() => { onDeleted(card.id); closeDetail(); }}
           members={members}
           columnId={columnId}
         />

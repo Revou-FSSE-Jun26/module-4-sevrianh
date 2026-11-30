@@ -3,7 +3,10 @@ import { render, screen } from '@testing-library/react';
 import KanbanBoard from '@/components/board/KanbanBoard';
 import type { BoardDetail } from '@/types/api';
 
-jest.mock('next/navigation', () => ({ useRouter: () => ({ refresh: jest.fn() }) }));
+jest.mock('next/navigation', () => ({
+  useRouter: () => ({ refresh: jest.fn() }),
+  useSearchParams: () => new URLSearchParams(),
+}));
 jest.mock('@/context/AuthContext', () => ({ useAuth: () => ({ token: null }) }));
 jest.mock('@/hooks/useErrorHandler', () => ({ useErrorHandler: () => ({ handleError: jest.fn() }) }));
 jest.mock('@/lib/apiClient', () => ({ apiClient: { patch: jest.fn(), post: jest.fn(), delete: jest.fn() } }));

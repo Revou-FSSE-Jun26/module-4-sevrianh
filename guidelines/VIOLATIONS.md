@@ -110,6 +110,13 @@ Guideline IDs: `TC-nn` and `ST-nn` are in `.kiro/steering/tech.md` and `structur
 - **The Fix**: The effect calls `poll()` once when it starts, then every `NOTIFICATION_POLL_MS`. FE-28 now requires the first fetch and its VERIFY line was updated.
 - **Status**: Fixed. `useNotifications.test.tsx` has 7 tests; 6 of them fail against the old hook and all 7 pass with the fix. Playwright `e2e/notifications.spec.ts` fails on the old hook (badge not found within 20 s) and passes on the fix (run against a local stack, not the production URL).
 
+### V-15
+- **Guideline ID**: `FE-28` and design `D-03`
+- **File and Line**: `frontend/components/notifications/NotificationBell.tsx:50`, `frontend/components/card/CardSearch.tsx:39`, `frontend/components/card/MyTaskRow.tsx:20` (links) and `frontend/app/boards/[id]/page.tsx:11` (reads only `invite`), before the fix
+- **What the AI Produced**: Three components link to `/boards/<board_id>?card=<card_id>`, as FE-28 and D-03 require, but nothing on Board Detail read the `card` parameter. A click on a notification, a search result or a My Tasks row opened the Board and no Card. FE-28 fixed the link format only and did not say what the target must do, so the generator built half of the feature. Found on the live site.
+- **The Fix**: `hooks/useCardDetailModal.ts` owns the open state of a Card's modal, opens it when `card` equals the Card id (also after a soft navigation on the same Board), and removes only `card` on close. `CardItem` uses it. FE-28 and FE-05 now name the hook, and R9.18 states the behavior.
+- **Status**: Fixed. `CardItem.test.tsx` fails 2 of 4 on the old code and passes 4 of 4 with the fix; `useCardDetailModal.test.tsx` passes 8 of 8. Playwright `e2e/deep-link.spec.ts` fails 3 of 3 on the old code (URL reaches `?card=`, no dialog) and passes 3 of 3 with the fix, run against a local stack.
+
 ---
 
 ## Before / after metrics
