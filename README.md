@@ -2,7 +2,7 @@
 
 Sevy is a Trello-like task management web application built through a disciplined, spec-driven AI workflow. A **Team** owns **Boards**. Team members organise work as **Columns** and **Cards**, move Cards between Columns with drag-and-drop, discuss Cards in threaded Comments, get notified when they are `@mentioned`, and track the Cards assigned to them. Team Admins also manage membership and Invite Links and read Board analytics. An outsider can view one Board read-only through an Invite Link.
 
-The project has two apps: a Flask + PostgreSQL API (`backend/`) and a Next.js frontend (`frontend/`). Both are designed for public deployment (Render and Vercel).
+The project has two apps: a Flask + PostgreSQL API (`backend/`) and a Next.js frontend (`frontend/`). Both are deployed publicly (Render and Vercel).
 
 Render API URL : https://sevytask-be.onrender.com/api/health
 Vercel frontend URL : https://sevykanban-swart.vercel.app/
@@ -19,7 +19,7 @@ Vercel frontend URL : https://sevykanban-swart.vercel.app/
 | My Tasks on the live frontend | **Empty until the next frontend deploy.** The page called `/api/users/me/tasks`, which does not exist. It now calls `GET /api/cards?assignee=me` in `frontend/app/my-tasks/page.tsx`, but that change is not deployed yet |
 | Playwright run against the live URL | **Passed, 2026-11-30.** `npm run test:e2e` (3 repeats) against https://sevykanban-swart.vercel.app: 60 passed, 0 failed, 0 flaky, 0 skipped. Report: `frontend/playwright-report/index.html` |
 | NFR-01 latency on the deployed API | **Not measured** (one local run only, see [Non-functional requirements](#non-functional-requirements)) |
-| Screenshots | 9 of 12 captured, see [Screenshots](#screenshots). Missing: My Tasks, Postman, Playwright report |
+| Screenshots | 10 of 12 captured, see [Screenshots](#screenshots). Missing: My Tasks, Postman |
 
 ## Project brief
 
@@ -61,7 +61,7 @@ The project followed one order: brief, specs, guidelines, code, review, tests, d
 4. **Code generation and review.** Kiro generated the Blueprints (routes, services, schemas), models, migrations, pages, components and hooks task by task from `tasks.md`. Each result was reviewed against the guidelines and checked with `flake8`, `eslint`, `tsc` and the test suites.
 5. **Violations.** Where generated code broke a guideline, the finding, the guideline ID, the file and line, and the fix were written to `guidelines/VIOLATIONS.md`. Fixed entries state how the fix was verified. Open entries are listed as open.
 6. **Tests and documentation with Claude Code.** Claude Code was used to generate and refine the test suites (pytest, Jest, Playwright) and to write documentation such as this README, always checked against the guidelines and run before being accepted.
-7. **Deployment.** Planned: Render for the API and PostgreSQL, Vercel for the frontend, with `flask db upgrade` as the release step. Not done yet, see [Status at a glance](#status-at-a-glance).
+7. **Deployment.** Render hosts the API and PostgreSQL, Vercel hosts the frontend, and `flask db upgrade` is the release step. After deployment the Playwright suite was run against the live URLs, see [Status at a glance](#status-at-a-glance).
 
 ## Features implemented
 
@@ -83,7 +83,7 @@ The project followed one order: brief, specs, guidelines, code, review, tests, d
 | Database | PostgreSQL 16 or newer (UUID keys, FLOAT ordering, partial unique indexes, `pg_trgm` trigram index) |
 | Testing | pytest + pytest-cov, Jest + React Testing Library, Playwright |
 | Code quality | Flake8, ESLint, Prettier, `tsc --noEmit` |
-| Deployment (planned) | Render (API + PostgreSQL), Vercel (frontend) |
+| Deployment | Render (API + PostgreSQL), Vercel (frontend) |
 | AI tools | Kiro (specs, guidelines, code), Claude Code (tests, documentation) |
 
 ## Repository layout
@@ -189,10 +189,11 @@ Against the live apps, set both variables first (the test helpers create users t
 
 ## Verified results
 
-Measured on the development machine on 2026-11-28. None of these runs used a deployed environment.
+The Playwright row was measured on 2026-11-30 against the live Vercel and Render URLs. All other rows were measured on the development machine on 2026-11-28 and did not use a deployed environment.
 
 | Check | Result |
 |---|---|
+| Playwright E2E, live URL (`npm run test:e2e`, 3 repeats of 20 tests, desktop and mobile) | 60 passed, 0 failed, 0 flaky, 0 skipped, 1.6 min; 0 `waitForTimeout` calls. Report: [frontend/playwright-report/index.html](frontend/playwright-report/index.html) |
 | `flake8 app tests` (backend) | 0 issues |
 | `pytest` (backend) | 652 passed |
 | Backend coverage | 99.06% (threshold 85%) |
@@ -222,7 +223,7 @@ Also confirm that `CREATE EXTENSION IF NOT EXISTS pg_trgm;` succeeds on the Rend
 
 ## Screenshots
 
-Screenshots are taken from the live apps and saved under `specs/screenshots/`. They show a demo account with one demo Board. Still missing: My Tasks (needs the frontend redeploy described in [Status at a glance](#status-at-a-glance)), the Postman view (a desktop tool, so it has to be taken by hand), and the Playwright report (needs a suite run against the live URL).
+Screenshots are taken from the live apps and saved under `specs/screenshots/`. They show a demo account with one demo Board. Still missing: My Tasks (needs the frontend redeploy described in [Status at a glance](#status-at-a-glance)), and the Postman view (a desktop tool, so it has to be taken by hand).
 
 | Required screenshot | File | Status |
 |---|---|---|
@@ -237,7 +238,7 @@ Screenshots are taken from the live apps and saved under `specs/screenshots/`. T
 | Profile | `profile.png` | [Captured](specs/screenshots/profile.png) |
 | Notification bell with an unread count | `notification-bell.png` | [Captured](specs/screenshots/notification-bell.png) |
 | Mobile layout (375 px, DevTools device mode) | `mobile.png` | [Captured](specs/screenshots/mobile.png) |
-| Playwright HTML report with all tests passing against the live URL | `playwright-report.png` | Not captured |
+| Playwright HTML report with all tests passing against the live URL | `playwright-report.png` | [Captured](specs/screenshots/playwright-report.png) |
 
 ## Documentation map
 
