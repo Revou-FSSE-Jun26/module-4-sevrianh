@@ -262,7 +262,7 @@ components/
 └── layout/      Header
 ```
 
-**Hooks** (`FE-05`, `ST-09`): `useDragAndDrop` (drag state, optimistic update, rollback, `FE-26`), `useNotifications` (30 s polling, `FE-28`), `useErrorHandler` (`ApiError` → toast, `FE-24`), `useDebouncedValue` (generic debounce), `useCardSearch` (composes the debounce with the search request, `FE-29`), `useModalBehavior` (Escape close, focus trap/return, `R25.4`, `R25.5`).
+**Hooks** (`FE-05`, `ST-09`): `useDragAndDrop` (drag state, optimistic update, rollback, `FE-26`), `useNotifications` (one fetch on mount, then 30 s polling, `FE-28`), `useErrorHandler` (`ApiError` → toast, `FE-24`), `useDebouncedValue` (generic debounce), `useCardSearch` (composes the debounce with the search request, `FE-29`), `useModalBehavior` (Escape close, focus trap/return, `R25.4`, `R25.5`).
 
 **Lib** (`ST-09`): `lib/apiClient.ts` (`FE-23`), `lib/errors.ts` (`ApiError`), `lib/toast.ts` (wraps `react-hot-toast`), `lib/ordering.ts` (`computeOrder`, `FE-27`).
 

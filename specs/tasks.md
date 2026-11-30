@@ -485,6 +485,13 @@ This plan implements Sevy from requirements.md (V11) and design.md (D-01 and D-0
   - Coverage thresholds of TC-17 are configured and must pass when the suite is run: `pytest -v --cov=app --cov-fail-under=85` (at least 85 percent overall) and `coverage report --include="app/blueprints/*/service.py" --fail-under=90` (at least 90 percent for every `service.py`).
   - The Playwright `--repeat-each=3` setting (task 21.1) is configuration only; running it against the live Vercel URL is a manual step.
 
+- [x] 24. Post-sweep fixes (V13 to V19)
+  - Defects found by the project sweep of 2026-12-01. Each sub-task carries its own regression test and CHANGELOG entry.
+  - [x] 24.1 Fetch notifications once on mount (T-81)
+    - `useNotifications` calls `poll()` when its effect starts, then every `NOTIFICATION_POLL_MS`, so the badge shows `unread_count` at page load (R9.16). FE-28 updated.
+    - Jest: 1 call on mount, none more at 29 999 ms, one more at 30 000 ms, count shown right after mount. Playwright `e2e/notifications.spec.ts`: the badge shows `1` at page load without waiting for the poll.
+    - Files: frontend/hooks/useNotifications.ts, frontend/__tests__/useNotifications.test.tsx, frontend/e2e/notifications.spec.ts, frontend/e2e/helpers/seed.ts, frontend/e2e/helpers/api.ts
+    - _Requirements: 9.14, 9.16_
 ## Notes
 
 - Requirement 28 mapping: every service function has at least one success and one failure test (R28.1, tasks 5.2, 6.2, 8.5, 9.2, 10.10, 11.5, 12.2, 13.2, 14.3); comments tests cover 201, 400, 401 and 403 (R28.2, task 12.2); RTL tests cover BaseButton, BaseBadge, BaseModal, useDragAndDrop, useNotifications and useDebouncedValue (R28.3, tasks 17.1, 17.2, 17.4, 17.5). Nothing here was run.
@@ -850,6 +857,12 @@ This plan implements Sevy from requirements.md (V11) and design.md (D-01 and D-0
       "tasks": [
         "22.4"
       ]
+    },
+    {
+      "id": 54,
+      "tasks": [
+        "24.1"
+      ]
     }
   ]
 }
@@ -1036,9 +1049,9 @@ Generated from requirements.md by script. A cell lists task numbers (Kiro checkl
 | R9.11 | 11.1, 11.5 | - |
 | R9.12 | 11.1, 11.5 | - |
 | R9.13 | 11.1, 11.4, 11.5 | - |
-| R9.14 | 17.4 | - |
+| R9.14 | 17.4, 24.1 | - |
 | R9.15 | - | Depends on a user decision (Deferred by OD-04; no task implements it) |
-| R9.16 | 18.2 | - |
+| R9.16 | 18.2, 24.1 | - |
 | R9.17 | 18.2 | - |
 | R10.1 | 10.8, 10.10 | - |
 | R10.2 | 10.8, 10.10 | - |

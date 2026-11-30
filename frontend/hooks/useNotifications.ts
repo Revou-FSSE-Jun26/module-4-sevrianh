@@ -38,6 +38,9 @@ export function useNotifications(): {
       }
     };
 
+    // Fetch once on mount so the badge shows the real unread count at page load (R9.16), then
+    // keep polling every NOTIFICATION_POLL_MS (R9.14).
+    void poll();
     const id = setInterval(() => {
       void poll();
     }, NOTIFICATION_POLL_MS);

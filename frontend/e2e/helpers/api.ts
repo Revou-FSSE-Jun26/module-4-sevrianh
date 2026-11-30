@@ -78,6 +78,22 @@ export function createCard(
   return request('POST', `/api/columns/${columnId}/cards`, { title }, user.token);
 }
 
+export function addMember(
+  owner: TestUser,
+  boardId: string,
+  email: string,
+): Promise<{ user_id: string }> {
+  return request('POST', `/api/boards/${boardId}/members`, { email, role: 'member' }, owner.token);
+}
+
+export function createComment(
+  user: TestUser,
+  cardId: string,
+  content: string,
+): Promise<{ id: string }> {
+  return request('POST', `/api/cards/${cardId}/comments`, { content }, user.token);
+}
+
 export async function createInviteToken(user: TestUser, boardId: string): Promise<string> {
   const link = await request<{ token: string }>(
     'POST',

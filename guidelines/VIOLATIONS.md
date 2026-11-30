@@ -103,6 +103,13 @@ Guideline IDs: `TC-nn` and `ST-nn` are in `.kiro/steering/tech.md` and `structur
 - **The Fix**: None applied. Rewriting pushed history was not done.
 - **Status**: Pending. New commits should use the prefixes of TC-22 (`spec:`, `guidelines:`, `feat(backend):`, `feat(frontend):`, `test:`, `docs:`, `chore(deploy):`). The `chore(deploy):` prefix can only be satisfied once a deployment exists.
 
+### V-14
+- **Guideline ID**: `FE-28` (guideline gap) and requirement `R9.16`
+- **File and Line**: `frontend/hooks/useNotifications.ts:41` (the `setInterval` call, before the fix)
+- **What the AI Produced**: The hook only started `setInterval` and never fetched on mount. FE-28 said "polls every `30_000` ms" and did not state a first fetch, so the code followed the guideline literally but did not meet R9.16 (badge while the unread count is greater than 0) at page load. Found on the live site: the badge appeared 33 s after navigation, although the API already held 1 unread Notification.
+- **The Fix**: The effect calls `poll()` once when it starts, then every `NOTIFICATION_POLL_MS`. FE-28 now requires the first fetch and its VERIFY line was updated.
+- **Status**: Fixed. `useNotifications.test.tsx` has 7 tests; 6 of them fail against the old hook and all 7 pass with the fix. Playwright `e2e/notifications.spec.ts` fails on the old hook (badge not found within 20 s) and passes on the fix (run against a local stack, not the production URL).
+
 ---
 
 ## Before / after metrics

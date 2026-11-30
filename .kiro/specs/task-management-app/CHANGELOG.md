@@ -574,3 +574,23 @@
 - **Affected design components:** Tech stack paragraph.
 - **Affected tasks:** 1.1.
 - **Not run:** the deployed Python version on the hosting platform was not checked. `runtime.txt` is a Heroku-style file, so confirm that the host honors it or set its Python version variable.
+
+## V13 - 2026-12-01
+**Prompt**: The user asked for the bugs found in the project sweep to be fixed one by one, each with a regression test, a CHANGELOG entry and, where AI-generated code broke a guideline, a VIOLATIONS entry. This entry is bug 3 of the sweep: the notification bell shows no unread count until 30 s after page load.
+**Before** (V12): `useNotifications` only started a 30 s `setInterval`. A user with unread Notifications saw no badge at page load, although R9.16 requires the badge while the unread count is greater than 0. Measured on the live site: the badge appeared 33 s after navigation. FE-28 and its VERIFY line described the first call at 30 000 ms.
+**After** (V13): the hook fetches once when its effect starts and then every 30 000 ms. Jest: 7 tests, including "shows the unread count right after mount". Playwright `e2e/notifications.spec.ts` asserts the badge at page load; it fails on the old hook and passes on the fix, run against the local stack.
+### Changes
+- **Specification changes:** none to `requirements.md`; R9.14 and R9.16 already describe the behavior.
+- **Design changes:** `design.md` hooks list: `useNotifications` fetches on mount, then polls.
+- **Guideline changes:** `frontend.md` FE-28 RULE and VERIFY: first fetch on mount.
+- **Task changes:** new task 24.1 (T-81); coverage rows R9.14 and R9.16.
+- **Implementation changes:** `frontend/hooks/useNotifications.ts`, `frontend/__tests__/useNotifications.test.tsx`, `frontend/e2e/notifications.spec.ts`, `frontend/e2e/helpers/seed.ts` and two helpers in `frontend/e2e/helpers/api.ts`.
+- **Bug fixes:** bell badge missing until the first poll (V-14 in `guidelines/VIOLATIONS.md`).
+- **Breaking changes:** none.
+### Reason
+- The badge is the only signal of a mention. Showing it 30 s late makes the feature look broken on every page load.
+### Impact
+- **Affected requirements:** R9.14, R9.16.
+- **Affected design components:** `useNotifications`, `NotificationBell`.
+- **Affected tasks:** 17.4, 18.2, new 24.1.
+- **Not run:** the fix is not deployed, so the live site keeps the old behavior until the next Vercel deploy. The Playwright check ran against a local stack (Next dev server, local `sevy_test` database), not the production URL.
