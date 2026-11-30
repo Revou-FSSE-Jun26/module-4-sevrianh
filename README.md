@@ -16,10 +16,10 @@ Vercel frontend URL : https://sevykanban-swart.vercel.app/
 | Public API URL (Render) | Deployed: https://sevytask-be.onrender.com/ (`GET /api/health` returns 200) |
 | Public frontend URL (Vercel) | Deployed: https://sevykanban-swart.vercel.app/ (pages load) |
 | Login from the live frontend | Works. It was blocked until `CORS_ORIGINS` on Render was set to the exact Vercel URL |
-| My Tasks on the live frontend | **Empty until the next frontend deploy.** The page called `/api/users/me/tasks`, which does not exist. It now calls `GET /api/cards?assignee=me` in `frontend/app/my-tasks/page.tsx`, but that change is not deployed yet |
+| My Tasks on the live frontend | Works. The page used to call `/api/users/me/tasks`, which does not exist, so it always showed the empty state. It now calls `GET /api/cards?assignee=me` (`frontend/app/my-tasks/page.tsx`), and the live page lists the assigned Cards grouped by Board |
 | Playwright run against the live URL | **Passed, 2026-11-30.** `npm run test:e2e` (3 repeats) against https://sevykanban-swart.vercel.app: 60 passed, 0 failed, 0 flaky, 0 skipped. Report: `frontend/playwright-report/index.html` |
 | NFR-01 latency on the deployed API | **Not measured** (one local run only, see [Non-functional requirements](#non-functional-requirements)) |
-| Screenshots | 10 of 12 captured, see [Screenshots](#screenshots). Missing: My Tasks, Postman |
+| Screenshots | 11 of 12 captured, see [Screenshots](#screenshots). Missing: Postman |
 
 ## Project brief
 
@@ -79,7 +79,7 @@ The project followed one order: brief, specs, guidelines, code, review, tests, d
 | Area | Technology |
 |---|---|
 | Frontend | Next.js 15 (App Router), React 19, TypeScript (strict), Tailwind CSS 4, react-hot-toast |
-| Backend | Python 3.12, Flask 3, SQLAlchemy 2 (Flask-SQLAlchemy), Flask-Migrate (Alembic), Flask-JWT-Extended, Marshmallow, flask-cors, python-dotenv, Gunicorn |
+| Backend | Python 3.14, Flask 3, SQLAlchemy 2 (Flask-SQLAlchemy), Flask-Migrate (Alembic), Flask-JWT-Extended, Marshmallow, flask-cors, python-dotenv, Gunicorn |
 | Database | PostgreSQL 16 or newer (UUID keys, FLOAT ordering, partial unique indexes, `pg_trgm` trigram index) |
 | Testing | pytest + pytest-cov, Jest + React Testing Library, Playwright |
 | Code quality | Flake8, ESLint, Prettier, `tsc --noEmit` |
@@ -99,7 +99,7 @@ frontend/         Next.js app (app/, components/{shared,board,card,comments,noti
 
 ## Run locally
 
-Requirements: Python 3.12, Node.js 22, PostgreSQL 16 or newer with permission to create databases and the `pg_trgm` extension.
+Requirements: Python 3.14, Node.js 22, PostgreSQL 16 or newer with permission to create databases and the `pg_trgm` extension.
 
 ### 1. Clone and create the databases
 
@@ -223,7 +223,7 @@ Also confirm that `CREATE EXTENSION IF NOT EXISTS pg_trgm;` succeeds on the Rend
 
 ## Screenshots
 
-Screenshots are taken from the live apps and saved under `specs/screenshots/`. They show a demo account with one demo Board. Still missing: My Tasks (needs the frontend redeploy described in [Status at a glance](#status-at-a-glance)), and the Postman view (a desktop tool, so it has to be taken by hand).
+Screenshots are taken from the live apps and saved under `specs/screenshots/`. They show a demo account with one demo Board. Still missing: the Postman view, a desktop tool whose screenshot has to be taken by hand.
 
 | Required screenshot | File | Status |
 |---|---|---|
@@ -234,7 +234,7 @@ Screenshots are taken from the live apps and saved under `specs/screenshots/`. T
 | Board Detail with Columns and Cards | `board-detail.png` | [Captured](specs/screenshots/board-detail.png) |
 | A Card being dragged between Columns | `drag-card.png` | [Captured](specs/screenshots/drag-card.png) |
 | Card Detail Modal with Comments | `card-detail.png` | [Captured](specs/screenshots/card-detail.png) |
-| My Tasks | `my-tasks.png` | Not captured (waiting for the frontend redeploy) |
+| My Tasks | `my-tasks.png` | [Captured](specs/screenshots/my-tasks.png) |
 | Profile | `profile.png` | [Captured](specs/screenshots/profile.png) |
 | Notification bell with an unread count | `notification-bell.png` | [Captured](specs/screenshots/notification-bell.png) |
 | Mobile layout (375 px, DevTools device mode) | `mobile.png` | [Captured](specs/screenshots/mobile.png) |

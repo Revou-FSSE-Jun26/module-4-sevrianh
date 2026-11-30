@@ -18,7 +18,7 @@ IDs: `TC-xx` technical rules · `TG-xx` brief gaps resolved here. Every rule has
 
 | Layer | Technology | Constraint |
 |---|---|---|
-| Runtime | Python 3.12, Node.js 22 LTS | Recorded in `runtime.txt`/`.nvmrc`; changing a major version needs a `CHANGELOG.md` entry |
+| Runtime | Python 3.14, Node.js 22 LTS | Recorded in `runtime.txt`/`.nvmrc`; changing a major version needs a `CHANGELOG.md` entry |
 | Backend | Flask 3, Flask-SQLAlchemy / SQLAlchemy 2, Flask-Migrate, Flask-JWT-Extended, Marshmallow, flask-cors, python-dotenv | Blueprints per feature; app factory `create_app()`; authorization and API rules are in `backend.md` (Team authorization: BE-09) |
 | Database | PostgreSQL 16 | Only database allowed in dev, test and prod |
 | Server | Gunicorn | Production entrypoint; `flask run` for local dev only |

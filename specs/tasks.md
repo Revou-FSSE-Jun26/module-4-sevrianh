@@ -10,7 +10,7 @@ This plan implements Sevy from requirements.md (V11) and design.md (D-01 and D-0
   - [x] 1.1 Create backend skeleton, dependency pins and tool configuration (T-01)
     - Create the `backend/` tree of structure.md section 1 (empty packages for `app/`, `app/models/`, `app/utils/`, `app/blueprints/<feature>/` x8, `tests/unit/<feature>/` x8, `tests/e2e/`, `tests/load/`).
     - `requirements.txt` with exact `==` pins and only the TC-02 runtime allowlist; `requirements-dev.txt` with `pytest`, `pytest-cov`, `flake8` only (TC-01, TC-02). Pin the exact versions resolved at implementation time; no ranges.
-    - `.flake8` (max-line-length 100, max-complexity 8, TC-04), `pytest.ini` / `.coveragerc` with the 85% overall and 90% per-`service.py` thresholds (TC-17), `runtime.txt` with Python 3.12.
+    - `.flake8` (max-line-length 100, max-complexity 8, TC-04), `pytest.ini` / `.coveragerc` with the 85% overall and 90% per-`service.py` thresholds (TC-17), `runtime.txt` with Python 3.14.
     - Files: backend/requirements.txt, backend/requirements-dev.txt, backend/.flake8, backend/pytest.ini, backend/.coveragerc, backend/runtime.txt, backend/app/__init__.py (package markers)
     - _Requirements: 16.2, 16.3, 16.4, 28.1_
   - [x] 1.2 Add configuration, extensions, app factory, Procfile, env example and gitignore (T-02)
