@@ -74,7 +74,7 @@ This plan implements Sevy from requirements.md (V11) and design.md (D-01 and D-0
     - Cases (BE-08 verify): valid Guest token 200 read-only; invalid, revoked and empty token 404 `Not found`; bad or expired JWT with a valid token 401; no JWT and no token 401; non-member JWT without token 403 generic; token of another Board 403 generic; member with an invalid or foreign token 200; missing Board and soft-deleted Card 404 generic; token-only request to a protected route 401; malformed token, expired token and missing token on a protected route are all 401, never 422.
     - Files: backend/tests/unit/boards/test_access_resolution_table.py
     - _Requirements: 1.2, 1.7, 3.3, 3.4, 3.5, 3.9, 3.10, 3.11, 3.12, 3.13, 3.14, 3.15, 13.8, 13.13, 13.14, 20.12_
-  - [ ]* 4.3 Write property test for Property 7: Access Resolution Table totality (T-12)
+  - [x]* 4.3 Write property test for Property 7: Access Resolution Table totality (T-12)
     - **Property 7: Access Resolution Table totality**
     - **Validates: Requirements 3.1, 3.2, 3.3, 3.4, 3.5, 3.6, 3.7, 3.8, 3.9, 3.10, 3.11, 3.12, 3.13, 3.14**
     - Enumerate every combination of Authorization state, invite token state, resource existence and membership and assert exactly one table step matches and returns its result (exhaustive, input space is finite).
@@ -93,7 +93,7 @@ This plan implements Sevy from requirements.md (V11) and design.md (D-01 and D-0
     - Success and failure test per service function; routes: 201, 400, 409, 200, 401; atomicity (forced failure after the user insert leaves no user, Team or membership); `exp - iat == 3600`; no key beginning with `password` in any response; case-insensitive duplicates; unknown field 400.
     - Files: backend/tests/unit/auth/test_auth_service.py, backend/tests/unit/auth/test_auth_routes.py
     - _Requirements: 13.1, 13.2, 13.3, 13.4, 13.5, 13.6, 13.7, 13.10, 13.11, 13.12, 26.5, 28.1_
-  - [ ]* 5.3 Write property test for Property 16: Username normalization uniqueness (T-15)
+  - [x]* 5.3 Write property test for Property 16: Username normalization uniqueness (T-15)
     - **Property 16: Username normalization uniqueness**
     - **Validates: Requirements 13.1, 13.3, 26.12**
     - Register random case variants of usernames and assert at most one succeeds and every stored username is lowercase.
@@ -125,7 +125,7 @@ This plan implements Sevy from requirements.md (V11) and design.md (D-01 and D-0
     - API only: no Frontend screen (OD-14).
     - Files: backend/app/blueprints/boards/schema.py, backend/app/blueprints/boards/service.py, backend/app/blueprints/boards/routes.py
     - _Requirements: 1.5, 2.3, 2.6, 12.1, 12.2, 12.3, 12.4, 12.5, 12.6, 12.7, 12.8, 12.9, 12.10_
-  - [ ]* 8.3 Write property test for Property 11: At-least-one-Admin invariant (T-20)
+  - [x]* 8.3 Write property test for Property 11: At-least-one-Admin invariant (T-20)
     - **Property 11: At-least-one-Admin invariant**
     - **Validates: Requirements 12.10**
     - Run random sequences of role changes and removals and assert every Team keeps at least one Admin.
@@ -142,14 +142,14 @@ This plan implements Sevy from requirements.md (V11) and design.md (D-01 and D-0
     - D-01 test (R4.4, approved V11): `POST /api/boards` with a non-existent `team_id` answers 403 with the Generic_Denial_Body `{"error": "Not found or access denied"}`, identical to the answer for an existing Team the requester does not administer, and creates no Board.
     - Files: backend/tests/unit/boards/test_boards_service.py, backend/tests/unit/boards/test_boards_routes.py, backend/tests/unit/boards/test_permission_matrix.py
     - _Requirements: 1.1, 1.2, 1.3, 1.4, 1.5, 1.6, 1.7, 2.1, 2.2, 2.3, 2.4, 2.5, 2.6, 2.7, 2.9, 3.1, 3.2, 3.6, 3.7, 4.1, 4.2, 4.3, 4.4, 4.5, 4.6, 4.7, 4.8, 4.9, 12.1, 12.2, 12.3, 12.4, 12.5, 12.6, 12.7, 12.8, 12.9, 12.10, 14.2, 28.1_
-  - [ ]* 8.6 Write property test for Property 5: Role monotonicity and determinism (T-23)
+  - [x]* 8.6 Write property test for Property 5: Role monotonicity and determinism (T-23)
     - **Property 5: Role monotonicity and determinism**
     - **Validates: Requirements 2.10, 2.11**
     - Evaluate every action of the Requirement 2 table for Guest, Member and Admin, assert monotonicity and that repeated evaluation gives the same decision.
     - Seeded loop (stdlib random, fixed seed, at least 100 iterations); no property-testing library (tech.md TC-02, TC-03).
     - Files: backend/tests/unit/boards/test_boards_properties.py
     - _Requirements: 2.10, 2.11_
-  - [ ]* 8.7 Write property test for Property 6: Board isolation (T-24)
+  - [x]* 8.7 Write property test for Property 6: Board isolation (T-24)
     - **Property 6: Board isolation**
     - **Validates: Requirements 1.4**
     - Across two Teams, assert a non-member without an invite link receives no Column, Card, Comment, activity, analytics or Notification data, including through search and My Tasks.
@@ -177,7 +177,7 @@ This plan implements Sevy from requirements.md (V11) and design.md (D-01 and D-0
     - Exactly one `card_created`, `card_updated` or `card_deleted` Activity_Event per successful request in the same transaction, none for a rejected one (BE-15).
     - Files: backend/app/blueprints/cards/__init__.py, backend/app/blueprints/cards/schema.py, backend/app/blueprints/cards/service.py, backend/app/blueprints/cards/routes.py, backend/app/__init__.py
     - _Requirements: 2.4, 2.6, 2.9, 6.1, 6.3, 6.4, 6.5, 6.6, 6.7, 6.9, 6.11, 6.13, 6.14, 6.15, 6.16, 15.3, 18.1, 18.2, 18.3, 18.4, 18.12, 24.3_
-  - [ ]* 10.2 Write property test for Property 13: Soft-delete retention (T-28)
+  - [x]* 10.2 Write property test for Property 13: Soft-delete retention (T-28)
     - **Property 13: Soft-delete retention**
     - **Validates: Requirements 6.16**
     - Soft-delete random Cards with Comments, Notifications and events and assert no row is removed and the Card is absent from Board, Search, My Tasks and Analytics reads.
@@ -190,28 +190,28 @@ This plan implements Sevy from requirements.md (V11) and design.md (D-01 and D-0
     - `completed_at` set, cleared or unchanged per Requirement 24 criteria 2, 4, 5; one `card_moved` event per successful move; route `PATCH /api/cards/<id>/position`.
     - Files: backend/app/blueprints/cards/schema.py, backend/app/blueprints/cards/service.py, backend/app/blueprints/cards/routes.py
     - _Requirements: 6.10, 7.1, 7.2, 7.3, 7.4, 7.5, 7.6, 7.7, 7.8, 7.9, 7.10, 7.11, 7.12, 7.13, 7.14, 15.3, 15.4, 24.2, 24.4, 24.5, 26.8_
-  - [ ]* 10.4 Write property test for Property 1: Active order stays unique, strictly increasing, and positive (T-30)
+  - [x]* 10.4 Write property test for Property 1: Active order stays unique, strictly increasing, and positive (T-30)
     - **Property 1: Active order stays unique, strictly increasing, and positive**
     - **Validates: Requirements 5.13, 6.10, 26.7, 26.8**
     - Run random create, move, delete and reorder sequences on Columns and Cards and assert active orders stay positive, unique and strictly increasing.
     - Seeded loop (stdlib random, fixed seed, at least 100 iterations); no property-testing library (tech.md TC-02, TC-03).
     - Files: backend/tests/unit/cards/test_cards_properties.py
     - _Requirements: 5.13, 6.10, 26.7, 26.8_
-  - [ ]* 10.5 Write property test for Property 2: Move round trip (T-31)
+  - [x]* 10.5 Write property test for Property 2: Move round trip (T-31)
     - **Property 2: Move round trip**
     - **Validates: Requirements 7.12**
     - Move a Card from Column X to Y and back with its original order and assert both sequences are restored.
     - Seeded loop (stdlib random, fixed seed, at least 100 iterations); no property-testing library (tech.md TC-02, TC-03).
     - Files: backend/tests/unit/cards/test_cards_properties.py
     - _Requirements: 7.12_
-  - [ ]* 10.6 Write property test for Property 3: Move idempotence (T-32)
+  - [x]* 10.6 Write property test for Property 3: Move idempotence (T-32)
     - **Property 3: Move idempotence**
     - **Validates: Requirements 7.13**
     - Send the same valid move twice and assert the Board state equals that after one request.
     - Seeded loop (stdlib random, fixed seed, at least 100 iterations); no property-testing library (tech.md TC-02, TC-03).
     - Files: backend/tests/unit/cards/test_cards_properties.py
     - _Requirements: 7.13_
-  - [ ]* 10.7 Write property test for Property 4: Card count invariant under move (T-33)
+  - [x]* 10.7 Write property test for Property 4: Card count invariant under move (T-33)
     - **Property 4: Card count invariant under move**
     - **Validates: Requirements 7.11**
     - After random valid moves assert the number of non-deleted Cards on the Board is unchanged.
@@ -225,7 +225,7 @@ This plan implements Sevy from requirements.md (V11) and design.md (D-01 and D-0
     - `board_id` the requester cannot access gives 403 generic, a non-existent one 404 generic (evaluated first); this is the only body or query id that is not a 400. The title-search index itself is created by task 3.3 and verified by task 3.4 (R26.3, U-03 closed).
     - Files: backend/app/blueprints/cards/schema.py, backend/app/blueprints/cards/service.py, backend/app/blueprints/cards/routes.py
     - _Requirements: 10.1, 10.2, 10.3, 10.4, 10.5, 10.6, 10.7, 10.8, 10.9, 18.5, 18.6, 18.7, 18.8, 18.9_
-  - [ ]* 10.9 Write property test for Property 9: Search soundness, completeness, and idempotence (T-35)
+  - [x]* 10.9 Write property test for Property 9: Search soundness, completeness, and idempotence (T-35)
     - **Property 9: Search soundness, completeness, and idempotence**
     - **Validates: Requirements 10.6, 10.7, 10.8**
     - Generate random titles and substrings and assert results are exactly the accessible non-deleted Cards containing the term (any case) and repeating the search returns the same set.
@@ -246,14 +246,14 @@ This plan implements Sevy from requirements.md (V11) and design.md (D-01 and D-0
     - `NotificationQuerySchema` (page >= 1 default 1, per_page 1-50 default 10), `NotificationSchema` with derived `card_id` and `board_id`; list returns exactly `items`, `page`, `per_page`, `total`, `total_pages`, `unread_count` (BE-07), hides Notifications of soft-deleted Cards (see U-04); mark read is idempotent and 404 `Not found` for another user's Notification; routes `GET /api/notifications` and `PATCH /api/notifications/<id>/read`.
     - Files: backend/app/blueprints/notifications/__init__.py, backend/app/blueprints/notifications/schema.py, backend/app/blueprints/notifications/service.py, backend/app/blueprints/notifications/routes.py, backend/app/__init__.py
     - _Requirements: 9.1, 9.2, 9.3, 9.4, 9.5, 9.6, 9.7, 9.8, 9.9, 9.10, 9.11, 9.12, 9.13_
-  - [ ]* 11.2 Write property test for Property 8: Notification deduplication and no self-notification (T-38)
+  - [x]* 11.2 Write property test for Property 8: Notification deduplication and no self-notification (T-38)
     - **Property 8: Notification deduplication and no self-notification**
     - **Validates: Requirements 9.1, 9.2, 9.3, 9.4**
     - Generate random Comment bodies with repeated, self and unmatched mentions and assert one Notification per mentioned member and none for the author.
     - Seeded loop (stdlib random, fixed seed, at least 100 iterations); no property-testing library (tech.md TC-02, TC-03).
     - Files: backend/tests/unit/notifications/test_notifications_properties.py
     - _Requirements: 9.1, 9.2, 9.3, 9.4_
-  - [ ]* 11.3 Write property test for Property 15: Pagination arithmetic (T-39)
+  - [x]* 11.3 Write property test for Property 15: Pagination arithmetic (T-39)
     - **Property 15: Pagination arithmetic**
     - **Validates: Requirements 9.7**
     - For random total and per_page (1-50) assert `total_pages == ceil(total / per_page)` and 0 when total is 0.
@@ -279,7 +279,7 @@ This plan implements Sevy from requirements.md (V11) and design.md (D-01 and D-0
     - Success and failure per service function; routes: 201 create, 400 missing `content`, 401 unauthenticated, 403 non-owner edit or delete, 403 non-member create, 404 on missing or soft-deleted Card; tombstone with a live reply, omitted without; Guest read with a valid link, no Guest write; edited indicator data (`updated_at` later than `created_at`).
     - Files: backend/tests/unit/comments/test_comments_service.py, backend/tests/unit/comments/test_comments_routes.py
     - _Requirements: 2.2, 2.8, 6.14, 8.1, 8.2, 8.3, 8.4, 8.5, 8.6, 8.7, 8.8, 8.9, 8.10, 8.11, 8.12, 8.18, 8.19, 28.1, 28.2_
-  - [ ]* 12.3 Write property test for Property 12: Create/read round trip for Cards, Comments, and serialization (T-44)
+  - [x]* 12.3 Write property test for Property 12: Create/read round trip for Cards, Comments, and serialization (T-44)
     - **Property 12: Create/read round trip for Cards, Comments, and serialization**
     - **Validates: Requirements 6.12, 8.17, 16.5**
     - Create random Cards and Comments, read them back, and assert equal fields; dump then load Board, Column, Card, Comment and Notification payloads and assert equivalence.
@@ -296,14 +296,14 @@ This plan implements Sevy from requirements.md (V11) and design.md (D-01 and D-0
     - Success and failure per service function; Member and Guest 403; invalid or single date 400; per-Column sum equals the Card total; per-day sum equals events in range; Sunday-before-week excluded; soft-deleted Cards and their events excluded; query count at most 5 for 5 Columns and 50 Cards (BE-03).
     - Files: backend/tests/unit/analytics/test_analytics_service.py, backend/tests/unit/analytics/test_analytics_routes.py
     - _Requirements: 11.1, 11.2, 11.3, 11.4, 11.5, 11.6, 11.7, 11.8, 11.9, 11.10, 24.7, 24.8, 28.1_
-  - [ ]* 13.3 Write property test for Property 10: Analytics sums (T-47)
+  - [x]* 13.3 Write property test for Property 10: Analytics sums (T-47)
     - **Property 10: Analytics sums**
     - **Validates: Requirements 11.8, 11.9**
     - Generate random Boards and events and assert both sums of the analytics response.
     - Seeded loop (stdlib random, fixed seed, at least 100 iterations); no property-testing library (tech.md TC-02, TC-03).
     - Files: backend/tests/unit/analytics/test_analytics_properties.py
     - _Requirements: 11.8, 11.9_
-  - [ ]* 13.4 Write property test for Property 14: Completed-this-week window (T-48)
+  - [x]* 13.4 Write property test for Property 14: Completed-this-week window (T-48)
     - **Property 14: Completed-this-week window**
     - **Validates: Requirements 24.7, 24.8**
     - Generate random `completed_at` values across week boundaries and assert a Card counts if and only if on or after Monday 00:00 UTC and not deleted.

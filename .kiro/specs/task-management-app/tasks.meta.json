@@ -1,5 +1,38 @@
 {
-  "pbtResults": {},
+  "pbtResults": {
+    "10.6 Write property test for Property 3: Move idempotence (T-32)": {
+      "status": "passed",
+      "lastRunTimestamp": 1796064886720
+    },
+    "10.7 Write property test for Property 4: Card count invariant under move (T-33)": {
+      "status": "passed",
+      "lastRunTimestamp": 1796065005371
+    },
+    "10.9 Write property test for Property 9: Search soundness, completeness, and idempotence (T-35)": {
+      "status": "passed",
+      "lastRunTimestamp": 1796065101602
+    },
+    "11.2 Write property test for Property 8: Notification deduplication and no self-notification (T-38)": {
+      "status": "passed",
+      "lastRunTimestamp": 1796065188268
+    },
+    "11.3 Write property test for Property 15: Pagination arithmetic (T-39)": {
+      "status": "passed",
+      "lastRunTimestamp": 1796065294400
+    },
+    "12.3 Write property test for Property 12: Create/read round trip for Cards, Comments, and serialization (T-44)": {
+      "status": "passed",
+      "lastRunTimestamp": 1796065518890
+    },
+    "13.3 Write property test for Property 10: Analytics sums (T-47)": {
+      "status": "passed",
+      "lastRunTimestamp": 1796065868965
+    },
+    "13.4 Write property test for Property 14: Completed-this-week window (T-48)": {
+      "status": "passed",
+      "lastRunTimestamp": 1796066024115
+    }
+  },
   "executionHistory": {
     "1.1 Create backend skeleton, dependency pins and tool configuration (T-01)": [
       {
@@ -351,6 +384,16 @@
         "executionId": "009ca858-d4d9-4a6e-ba21-2a364b19e1f9",
         "chatSessionId": "sess_24790358-1dd8-4565-984c-3c70857bc356",
         "timestamp": 1795774326979
+      },
+      {
+        "executionId": "66da521e-0bc5-4252-ade0-5d1888d8d029",
+        "chatSessionId": "sess_24790358-1dd8-4565-984c-3c70857bc356",
+        "timestamp": 1796059873190
+      },
+      {
+        "executionId": "66da521e-0bc5-4252-ade0-5d1888d8d029",
+        "chatSessionId": "sess_24790358-1dd8-4565-984c-3c70857bc356",
+        "timestamp": 1796061333364
       }
     ],
     "9.2 Write columns service and route tests (T-26)": [
@@ -435,6 +478,16 @@
         "executionId": "cf46281b-e2c2-4a0a-b254-138e8786935b",
         "chatSessionId": "sess_24790358-1dd8-4565-984c-3c70857bc356",
         "timestamp": 1795759746763
+      },
+      {
+        "executionId": "66da521e-0bc5-4252-ade0-5d1888d8d029",
+        "chatSessionId": "sess_24790358-1dd8-4565-984c-3c70857bc356",
+        "timestamp": 1796061551617
+      },
+      {
+        "executionId": "66da521e-0bc5-4252-ade0-5d1888d8d029",
+        "chatSessionId": "sess_24790358-1dd8-4565-984c-3c70857bc356",
+        "timestamp": 1796062452893
       }
     ],
     "14.1 Register all eight Blueprints and the health route in create_app (T-49)": [
@@ -853,6 +906,203 @@
         "executionId": "009ca858-d4d9-4a6e-ba21-2a364b19e1f9",
         "chatSessionId": "sess_24790358-1dd8-4565-984c-3c70857bc356",
         "timestamp": 1795774327108
+      }
+    ],
+    "4.3 Write property test for Property 7: Access Resolution Table totality (T-12)": [
+      {
+        "executionId": "8f85ba30-f987-4167-b208-1a25cfcdaff6",
+        "chatSessionId": "sess_24790358-1dd8-4565-984c-3c70857bc356",
+        "timestamp": 1796062725613
+      },
+      {
+        "executionId": "8f85ba30-f987-4167-b208-1a25cfcdaff6",
+        "chatSessionId": "sess_24790358-1dd8-4565-984c-3c70857bc356",
+        "timestamp": 1796062946046
+      }
+    ],
+    "5.3 Write property test for Property 16: Username normalization uniqueness (T-15)": [
+      {
+        "executionId": "8f85ba30-f987-4167-b208-1a25cfcdaff6",
+        "chatSessionId": "sess_24790358-1dd8-4565-984c-3c70857bc356",
+        "timestamp": 1796063259085
+      },
+      {
+        "executionId": "8f85ba30-f987-4167-b208-1a25cfcdaff6",
+        "chatSessionId": "sess_24790358-1dd8-4565-984c-3c70857bc356",
+        "timestamp": 1796063499555
+      }
+    ],
+    "8.3 Write property test for Property 11: At-least-one-Admin invariant (T-20)": [
+      {
+        "executionId": "8f85ba30-f987-4167-b208-1a25cfcdaff6",
+        "chatSessionId": "sess_24790358-1dd8-4565-984c-3c70857bc356",
+        "timestamp": 1796063503392
+      },
+      {
+        "executionId": "8f85ba30-f987-4167-b208-1a25cfcdaff6",
+        "chatSessionId": "sess_24790358-1dd8-4565-984c-3c70857bc356",
+        "timestamp": 1796063592750
+      }
+    ],
+    "8.6 Write property test for Property 5: Role monotonicity and determinism (T-23)": [
+      {
+        "executionId": "8f85ba30-f987-4167-b208-1a25cfcdaff6",
+        "chatSessionId": "sess_24790358-1dd8-4565-984c-3c70857bc356",
+        "timestamp": 1796063592903
+      },
+      {
+        "executionId": "8f85ba30-f987-4167-b208-1a25cfcdaff6",
+        "chatSessionId": "sess_24790358-1dd8-4565-984c-3c70857bc356",
+        "timestamp": 1796063680887
+      }
+    ],
+    "8.7 Write property test for Property 6: Board isolation (T-24)": [
+      {
+        "executionId": "8f85ba30-f987-4167-b208-1a25cfcdaff6",
+        "chatSessionId": "sess_24790358-1dd8-4565-984c-3c70857bc356",
+        "timestamp": 1796063681279
+      },
+      {
+        "executionId": "8f85ba30-f987-4167-b208-1a25cfcdaff6",
+        "chatSessionId": "sess_24790358-1dd8-4565-984c-3c70857bc356",
+        "timestamp": 1796063817891
+      }
+    ],
+    "10.2 Write property test for Property 13: Soft-delete retention (T-28)": [
+      {
+        "executionId": "8f85ba30-f987-4167-b208-1a25cfcdaff6",
+        "chatSessionId": "sess_24790358-1dd8-4565-984c-3c70857bc356",
+        "timestamp": 1796063818062
+      },
+      {
+        "executionId": "8f85ba30-f987-4167-b208-1a25cfcdaff6",
+        "chatSessionId": "sess_24790358-1dd8-4565-984c-3c70857bc356",
+        "timestamp": 1796064009249
+      },
+      {
+        "executionId": "8f85ba30-f987-4167-b208-1a25cfcdaff6",
+        "chatSessionId": "sess_24790358-1dd8-4565-984c-3c70857bc356",
+        "timestamp": 1796066552495
+      }
+    ],
+    "10.4 Write property test for Property 1: Active order stays unique, strictly increasing, and positive (T-30)": [
+      {
+        "executionId": "8f85ba30-f987-4167-b208-1a25cfcdaff6",
+        "chatSessionId": "sess_24790358-1dd8-4565-984c-3c70857bc356",
+        "timestamp": 1796064009804
+      },
+      {
+        "executionId": "8f85ba30-f987-4167-b208-1a25cfcdaff6",
+        "chatSessionId": "sess_24790358-1dd8-4565-984c-3c70857bc356",
+        "timestamp": 1796064449832
+      }
+    ],
+    "10.5 Write property test for Property 2: Move round trip (T-31)": [
+      {
+        "executionId": "8f85ba30-f987-4167-b208-1a25cfcdaff6",
+        "chatSessionId": "sess_24790358-1dd8-4565-984c-3c70857bc356",
+        "timestamp": 1796064450009
+      },
+      {
+        "executionId": "8f85ba30-f987-4167-b208-1a25cfcdaff6",
+        "chatSessionId": "sess_24790358-1dd8-4565-984c-3c70857bc356",
+        "timestamp": 1796064512210
+      }
+    ],
+    "10.6 Write property test for Property 3: Move idempotence (T-32)": [
+      {
+        "executionId": "8f85ba30-f987-4167-b208-1a25cfcdaff6",
+        "chatSessionId": "sess_24790358-1dd8-4565-984c-3c70857bc356",
+        "timestamp": 1796064512348
+      },
+      {
+        "executionId": "8f85ba30-f987-4167-b208-1a25cfcdaff6",
+        "chatSessionId": "sess_24790358-1dd8-4565-984c-3c70857bc356",
+        "timestamp": 1796064904039
+      }
+    ],
+    "10.7 Write property test for Property 4: Card count invariant under move (T-33)": [
+      {
+        "executionId": "8f85ba30-f987-4167-b208-1a25cfcdaff6",
+        "chatSessionId": "sess_24790358-1dd8-4565-984c-3c70857bc356",
+        "timestamp": 1796064904181
+      },
+      {
+        "executionId": "8f85ba30-f987-4167-b208-1a25cfcdaff6",
+        "chatSessionId": "sess_24790358-1dd8-4565-984c-3c70857bc356",
+        "timestamp": 1796065026866
+      }
+    ],
+    "10.9 Write property test for Property 9: Search soundness, completeness, and idempotence (T-35)": [
+      {
+        "executionId": "8f85ba30-f987-4167-b208-1a25cfcdaff6",
+        "chatSessionId": "sess_24790358-1dd8-4565-984c-3c70857bc356",
+        "timestamp": 1796065027427
+      },
+      {
+        "executionId": "8f85ba30-f987-4167-b208-1a25cfcdaff6",
+        "chatSessionId": "sess_24790358-1dd8-4565-984c-3c70857bc356",
+        "timestamp": 1796065133102
+      }
+    ],
+    "11.2 Write property test for Property 8: Notification deduplication and no self-notification (T-38)": [
+      {
+        "executionId": "8f85ba30-f987-4167-b208-1a25cfcdaff6",
+        "chatSessionId": "sess_24790358-1dd8-4565-984c-3c70857bc356",
+        "timestamp": 1796065133606
+      },
+      {
+        "executionId": "8f85ba30-f987-4167-b208-1a25cfcdaff6",
+        "chatSessionId": "sess_24790358-1dd8-4565-984c-3c70857bc356",
+        "timestamp": 1796065231129
+      }
+    ],
+    "11.3 Write property test for Property 15: Pagination arithmetic (T-39)": [
+      {
+        "executionId": "8f85ba30-f987-4167-b208-1a25cfcdaff6",
+        "chatSessionId": "sess_24790358-1dd8-4565-984c-3c70857bc356",
+        "timestamp": 1796065231628
+      },
+      {
+        "executionId": "8f85ba30-f987-4167-b208-1a25cfcdaff6",
+        "chatSessionId": "sess_24790358-1dd8-4565-984c-3c70857bc356",
+        "timestamp": 1796065374921
+      }
+    ],
+    "12.3 Write property test for Property 12: Create/read round trip for Cards, Comments, and serialization (T-44)": [
+      {
+        "executionId": "8f85ba30-f987-4167-b208-1a25cfcdaff6",
+        "chatSessionId": "sess_24790358-1dd8-4565-984c-3c70857bc356",
+        "timestamp": 1796065375747
+      },
+      {
+        "executionId": "8f85ba30-f987-4167-b208-1a25cfcdaff6",
+        "chatSessionId": "sess_24790358-1dd8-4565-984c-3c70857bc356",
+        "timestamp": 1796065683394
+      }
+    ],
+    "13.3 Write property test for Property 10: Analytics sums (T-47)": [
+      {
+        "executionId": "8f85ba30-f987-4167-b208-1a25cfcdaff6",
+        "chatSessionId": "sess_24790358-1dd8-4565-984c-3c70857bc356",
+        "timestamp": 1796065682688
+      },
+      {
+        "executionId": "8f85ba30-f987-4167-b208-1a25cfcdaff6",
+        "chatSessionId": "sess_24790358-1dd8-4565-984c-3c70857bc356",
+        "timestamp": 1796065965214
+      }
+    ],
+    "13.4 Write property test for Property 14: Completed-this-week window (T-48)": [
+      {
+        "executionId": "8f85ba30-f987-4167-b208-1a25cfcdaff6",
+        "chatSessionId": "sess_24790358-1dd8-4565-984c-3c70857bc356",
+        "timestamp": 1796065964532
+      },
+      {
+        "executionId": "8f85ba30-f987-4167-b208-1a25cfcdaff6",
+        "chatSessionId": "sess_24790358-1dd8-4565-984c-3c70857bc356",
+        "timestamp": 1796066045233
       }
     ]
   }
