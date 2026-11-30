@@ -208,7 +208,7 @@ Known open items are listed in [guidelines/VIOLATIONS.md](guidelines/VIOLATIONS.
 
 | Part | Platform | Release step | Public URL |
 |---|---|---|---|
-| API + PostgreSQL | Render | `flask db upgrade` (from `backend/Procfile`), then `gunicorn "app:create_app()" --workers 2` | https://sevytask-be.onrender.com/ |
+| API + PostgreSQL | Render | `flask db upgrade` (from `backend/Procfile`), then `gunicorn "app:create_app()" --workers 2` | https://sevytask-be.onrender.com/api/health |
 | Frontend | Vercel | `next build` | https://sevykanban-swart.vercel.app/ |
 
 Required Render environment variables: `DATABASE_URL` (use the `postgresql+psycopg2://` scheme and `?sslmode=require`), `JWT_SECRET_KEY`, `FLASK_APP`, and `CORS_ORIGINS` set to the exact Vercel URL above, with no trailing slash and no `*`. Without `CORS_ORIGINS` the API allows only `http://localhost:3000` and the browser blocks every call from the live frontend.
