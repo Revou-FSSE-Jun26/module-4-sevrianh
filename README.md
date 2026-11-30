@@ -4,7 +4,7 @@ Sevy is a Trello-like task management web application built through a discipline
 
 The project has two apps: a Flask + PostgreSQL API (`backend/`) and a Next.js frontend (`frontend/`). Both are designed for public deployment (Render and Vercel).
 
-Render API URL : https://sevytask-be.onrender.com/
+Render API URL : https://sevytask-be.onrender.com/api/health
 Vercel frontend URL : https://sevykanban-swart.vercel.app/
 
 ## Status at a glance
@@ -13,11 +13,13 @@ Vercel frontend URL : https://sevykanban-swart.vercel.app/
 |---|---|
 | Spec set (`specs/`) and guidelines (`guidelines/`) | Written and kept in sync (requirements V11) |
 | Backend API and frontend app | Implemented, verified locally (see [Verified results](#verified-results)) |
-| Public API URL (Render) | **Not deployed yet.** URL: _to be added after deployment_ |
-| Public frontend URL (Vercel) | **Not deployed yet.** URL: _to be added after deployment_ |
-| Playwright run against the live URL | **Not run**, because no live URL exists |
+| Public API URL (Render) | Deployed: https://sevytask-be.onrender.com/ (`GET /api/health` returns 200) |
+| Public frontend URL (Vercel) | Deployed: https://sevykanban-swart.vercel.app/ (pages load) |
+| Login from the live frontend | Works. It was blocked until `CORS_ORIGINS` on Render was set to the exact Vercel URL |
+| My Tasks on the live frontend | **Empty until the next frontend deploy.** The page called `/api/users/me/tasks`, which does not exist. It now calls `GET /api/cards?assignee=me` in `frontend/app/my-tasks/page.tsx`, but that change is not deployed yet |
+| Playwright run against the live URL | **Passed, 2026-11-30.** `npm run test:e2e` (3 repeats) against https://sevykanban-swart.vercel.app: 60 passed, 0 failed, 0 flaky, 0 skipped. Report: `frontend/playwright-report/index.html` |
 | NFR-01 latency on the deployed API | **Not measured** (one local run only, see [Non-functional requirements](#non-functional-requirements)) |
-| Screenshots | **Not captured yet**, see [Screenshots](#screenshots) |
+| Screenshots | 9 of 12 captured, see [Screenshots](#screenshots). Missing: My Tasks, Postman, Playwright report |
 
 ## Project brief
 
@@ -178,12 +180,12 @@ npx tsc --noEmit
 ```bash
 cd frontend
 npx playwright install                      # once, downloads the browsers
-PLAYWRIGHT_BASE_URL=https://<your-vercel-url> npx playwright test
+PLAYWRIGHT_BASE_URL=https://<your-vercel-url> API_BASE_URL=https://<your-api-url> npx playwright test
 npm run test:e2e                            # same suite, repeated 3 times to expose flaky tests
 npx playwright show-report                  # opens the HTML report
 ```
 
-On Windows PowerShell set the variable first: `$env:PLAYWRIGHT_BASE_URL = "https://<your-vercel-url>"`. Without `PLAYWRIGHT_BASE_URL` the suite targets `http://localhost:3000`, so start both apps locally first. The suite uses no `waitForTimeout`. The committed report in `frontend/playwright-report/` is not a result against a live URL until the deployment exists and the suite has been run against it.
+Against the live apps, set both variables first (the test helpers create users through the API, so `API_BASE_URL` must point at the live API; the config stops with an error if it is missing). On Windows PowerShell: `$env:PLAYWRIGHT_BASE_URL = "https://sevykanban-swart.vercel.app"; $env:API_BASE_URL = "https://sevytask-be.onrender.com"`. Without `PLAYWRIGHT_BASE_URL` the suite targets `http://localhost:3000`, so start both apps locally first. The suite uses no `waitForTimeout`; the timeouts in `playwright.config.ts` are raised because a live API can take several seconds to answer a login. The committed report in `frontend/playwright-report/` is the run against the live URL listed in [Status at a glance](#status-at-a-glance).
 
 ## Verified results
 
@@ -205,8 +207,10 @@ Known open items are listed in [guidelines/VIOLATIONS.md](guidelines/VIOLATIONS.
 
 | Part | Platform | Release step | Public URL |
 |---|---|---|---|
-| API + PostgreSQL | Render | `flask db upgrade` (from `backend/Procfile`), then `gunicorn "app:create_app()" --workers 2` | _not deployed yet_ |
-| Frontend | Vercel | `next build` | _not deployed yet_ |
+| API + PostgreSQL | Render | `flask db upgrade` (from `backend/Procfile`), then `gunicorn "app:create_app()" --workers 2` | https://sevytask-be.onrender.com/ |
+| Frontend | Vercel | `next build` | https://sevykanban-swart.vercel.app/ |
+
+Required Render environment variables: `DATABASE_URL` (use the `postgresql+psycopg2://` scheme and `?sslmode=require`), `JWT_SECRET_KEY`, `FLASK_APP`, and `CORS_ORIGINS` set to the exact Vercel URL above, with no trailing slash and no `*`. Without `CORS_ORIGINS` the API allows only `http://localhost:3000` and the browser blocks every call from the live frontend.
 
 Checks to run after deployment:
 
@@ -218,21 +222,21 @@ Also confirm that `CREATE EXTENSION IF NOT EXISTS pg_trgm;` succeeds on the Rend
 
 ## Screenshots
 
-Screenshots need the live apps, so none has been captured yet. Save each file under `specs/screenshots/` with the name below and replace "Not captured" with a link.
+Screenshots are taken from the live apps and saved under `specs/screenshots/`. They show a demo account with one demo Board. Still missing: My Tasks (needs the frontend redeploy described in [Status at a glance](#status-at-a-glance)), the Postman view (a desktop tool, so it has to be taken by hand), and the Playwright report (needs a suite run against the live URL).
 
 | Required screenshot | File | Status |
 |---|---|---|
 | Postman: all 8 Blueprints reachable on the public API URL (health, register, login, boards, columns, cards, comments, notifications, analytics, users) | `postman-blueprints.png` | Not captured |
-| Register | `register.png` | Not captured |
-| Login | `login.png` | Not captured |
-| Dashboard | `dashboard.png` | Not captured |
-| Board Detail with Columns and Cards | `board-detail.png` | Not captured |
-| A Card being dragged between Columns | `drag-card.png` | Not captured |
-| Card Detail Modal with Comments | `card-detail.png` | Not captured |
-| My Tasks | `my-tasks.png` | Not captured |
-| Profile | `profile.png` | Not captured |
-| Notification bell with an unread count | `notification-bell.png` | Not captured |
-| Mobile layout (375 px, DevTools device mode) | `mobile.png` | Not captured |
+| Register | `register.png` | [Captured](specs/screenshots/register.png) |
+| Login | `login.png` | [Captured](specs/screenshots/login.png) |
+| Dashboard | `dashboard.png` | [Captured](specs/screenshots/dashboard.png) |
+| Board Detail with Columns and Cards | `board-detail.png` | [Captured](specs/screenshots/board-detail.png) |
+| A Card being dragged between Columns | `drag-card.png` | [Captured](specs/screenshots/drag-card.png) |
+| Card Detail Modal with Comments | `card-detail.png` | [Captured](specs/screenshots/card-detail.png) |
+| My Tasks | `my-tasks.png` | Not captured (waiting for the frontend redeploy) |
+| Profile | `profile.png` | [Captured](specs/screenshots/profile.png) |
+| Notification bell with an unread count | `notification-bell.png` | [Captured](specs/screenshots/notification-bell.png) |
+| Mobile layout (375 px, DevTools device mode) | `mobile.png` | [Captured](specs/screenshots/mobile.png) |
 | Playwright HTML report with all tests passing against the live URL | `playwright-report.png` | Not captured |
 
 ## Documentation map

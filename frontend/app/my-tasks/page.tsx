@@ -9,7 +9,7 @@ export default async function MyTasksPage() {
 
   let tasks: CardListItem[] = [];
   try {
-    tasks = await apiClient.get<CardListItem[]>('/api/users/me/tasks', { token });
+    tasks = await apiClient.get<CardListItem[]>('/api/cards?assignee=me', { token });
   } catch {
     // Show empty state
   }
