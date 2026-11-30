@@ -485,7 +485,7 @@ This plan implements Sevy from requirements.md (V11) and design.md (D-01 and D-0
   - Coverage thresholds of TC-17 are configured and must pass when the suite is run: `pytest -v --cov=app --cov-fail-under=85` (at least 85 percent overall) and `coverage report --include="app/blueprints/*/service.py" --fail-under=90` (at least 90 percent for every `service.py`).
   - The Playwright `--repeat-each=3` setting (task 21.1) is configuration only; running it against the live Vercel URL is a manual step.
 
-- [x] 24. Post-sweep fixes (V13 to V19)
+- [x] 24. Post-sweep fixes (V13 to V16)
   - Defects found by the project sweep of 2026-12-01. Each sub-task carries its own regression test and CHANGELOG entry.
   - [x] 24.1 Fetch notifications once on mount (T-81)
     - `useNotifications` calls `poll()` when its effect starts, then every `NOTIFICATION_POLL_MS`, so the badge shows `unread_count` at page load (R9.16). FE-28 updated.
@@ -502,6 +502,11 @@ This plan implements Sevy from requirements.md (V11) and design.md (D-01 and D-0
     - Tests: a new Comment has equal timestamps (service and route); the edit route returns `updated_at > created_at`.
     - Files: backend/app/blueprints/comments/service.py, backend/tests/unit/comments/test_comments_service.py, backend/tests/unit/comments/test_comments_routes.py
     - _Requirements: 8.14_
+- [x] 24.4 Group analytics events by UTC day (T-84)
+    - `activity_per_day` groups by `date(timezone('UTC', created_at))`, so the counts match the UTC day keys whatever the session time zone (R11.4, DB-05).
+    - Test: session time zone UTC-12 and an event at 00:30 UTC; the event is counted under its UTC date.
+    - Files: backend/app/blueprints/analytics/service.py, backend/tests/unit/analytics/test_analytics_service.py
+    - _Requirements: 11.4_
 ## Notes
 
 - Requirement 28 mapping: every service function has at least one success and one failure test (R28.1, tasks 5.2, 6.2, 8.5, 9.2, 10.10, 11.5, 12.2, 13.2, 14.3); comments tests cover 201, 400, 401 and 403 (R28.2, task 12.2); RTL tests cover BaseButton, BaseBadge, BaseModal, useDragAndDrop, useNotifications and useDebouncedValue (R28.3, tasks 17.1, 17.2, 17.4, 17.5). Nothing here was run.
@@ -885,6 +890,12 @@ This plan implements Sevy from requirements.md (V11) and design.md (D-01 and D-0
       "tasks": [
         "24.3"
       ]
+    },
+    {
+      "id": 57,
+      "tasks": [
+        "24.4"
+      ]
     }
   ]
 }
@@ -1090,7 +1101,7 @@ Generated from requirements.md by script. A cell lists task numbers (Kiro checkl
 | R11.1 | 13.1, 13.2 | - |
 | R11.2 | 13.1, 13.2 | - |
 | R11.3 | 13.1, 13.2 | - |
-| R11.4 | 13.1, 13.2 | - |
+| R11.4 | 13.1, 13.2, 24.4 | - |
 | R11.5 | 13.1, 13.2 | - |
 | R11.6 | 13.1, 13.2 | - |
 | R11.7 | 13.1, 13.2 | - |

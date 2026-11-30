@@ -103,26 +103,33 @@ Guideline IDs: `TC-nn` and `ST-nn` are in `.kiro/steering/tech.md` and `structur
 - **The Fix**: None applied. Rewriting pushed history was not done.
 - **Status**: Pending. New commits should use the prefixes of TC-22 (`spec:`, `guidelines:`, `feat(backend):`, `feat(frontend):`, `test:`, `docs:`, `chore(deploy):`). The `chore(deploy):` prefix can only be satisfied once a deployment exists.
 
-### V-14
+### V-13
 - **Guideline ID**: `FE-28` (guideline gap) and requirement `R9.16`
 - **File and Line**: `frontend/hooks/useNotifications.ts:41` (the `setInterval` call, before the fix)
 - **What the AI Produced**: The hook only started `setInterval` and never fetched on mount. FE-28 said "polls every `30_000` ms" and did not state a first fetch, so the code followed the guideline literally but did not meet R9.16 (badge while the unread count is greater than 0) at page load. Found on the live site: the badge appeared 33 s after navigation, although the API already held 1 unread Notification.
 - **The Fix**: The effect calls `poll()` once when it starts, then every `NOTIFICATION_POLL_MS`. FE-28 now requires the first fetch and its VERIFY line was updated.
 - **Status**: Fixed. `useNotifications.test.tsx` has 7 tests; 6 of them fail against the old hook and all 7 pass with the fix. Playwright `e2e/notifications.spec.ts` fails on the old hook (badge not found within 20 s) and passes on the fix (run against a local stack, not the production URL).
 
-### V-15
+### V-14
 - **Guideline ID**: `FE-28` and design `D-03`
 - **File and Line**: `frontend/components/notifications/NotificationBell.tsx:50`, `frontend/components/card/CardSearch.tsx:39`, `frontend/components/card/MyTaskRow.tsx:20` (links) and `frontend/app/boards/[id]/page.tsx:11` (reads only `invite`), before the fix
 - **What the AI Produced**: Three components link to `/boards/<board_id>?card=<card_id>`, as FE-28 and D-03 require, but nothing on Board Detail read the `card` parameter. A click on a notification, a search result or a My Tasks row opened the Board and no Card. FE-28 fixed the link format only and did not say what the target must do, so the generator built half of the feature. Found on the live site.
 - **The Fix**: `hooks/useCardDetailModal.ts` owns the open state of a Card's modal, opens it when `card` equals the Card id (also after a soft navigation on the same Board), and removes only `card` on close. `CardItem` uses it. FE-28 and FE-05 now name the hook, and R9.18 states the behavior.
 - **Status**: Fixed. `CardItem.test.tsx` fails 2 of 4 on the old code and passes 4 of 4 with the fix; `useCardDetailModal.test.tsx` passes 8 of 8. Playwright `e2e/deep-link.spec.ts` fails 3 of 3 on the old code (URL reaches `?card=`, no dialog) and passes 3 of 3 with the fix, run against a local stack.
 
-### V-16
+### V-15
 - **Guideline ID**: `DB-05` (guideline gap) and requirement `R8.14`
 - **File and Line**: `backend/app/blueprints/comments/service.py:42` (the `CardCommentEntity(...)` insert, before the fix); `backend/app/models/card_comment.py:11` (the two `utc_now` column defaults)
 - **What the AI Produced**: The model follows the DB-05 example: `created_at` and `updated_at` each have `default=utc_now`. SQLAlchemy calls the two defaults separately, so every new Comment had `updated_at` a few microseconds after `created_at`. `CommentItem` shows "edited" when `updated_at > created_at` (R8.14), so every new Comment was labeled edited. Found on the live site. The route test only asserted `updated_at >= created_at` after an edit and never checked a new Comment.
 - **The Fix**: `create_comment_service` sets `created_at` and `updated_at` from one `utc_now()` reading. DB-05 now requires one reading where readers compare the two values. The edit route test now asserts `>`, and two tests assert equality for a new Comment.
 - **Status**: Fixed for new Comments. `test_create_comment_service_sets_equal_created_and_updated_at` and `test_create_comment_route_returns_no_edit_indicator` fail on the old code (gaps of 4 and 5 microseconds) and pass with the fix; all 50 comments tests pass. Comments already stored keep their gap and still show "edited"; a data fix is not applied (see V15).
+
+### V-16
+- **Guideline ID**: requirement `R11.4` and `DB-05` (UTC rule, which covered storage only)
+- **File and Line**: `backend/app/blueprints/analytics/service.py:128` (`func.date(ActivityEventEntity.created_at)` in the select and in `group_by`, before the fix)
+- **What the AI Produced**: `activity_per_day` grouped events with `date(created_at)`. On a `timestamptz` column PostgreSQL takes that date in the session time zone, while the zero-filled day keys are UTC dates (R11.4 requires "per UTC day"). With a session time zone other than UTC, an event near midnight was counted under no key, and the day sums came out short. Found by `test_analytics_sums_and_exclusions`, which failed (`0 == 2`) on a development database running at `Asia/Bangkok`; production runs at UTC, so the defect was latent there.
+- **The Fix**: group by `func.date(func.timezone('UTC', ActivityEventEntity.created_at))`. The change was found in the working tree, made by a parallel Kiro session; it was reviewed and verified in this round. DB-05 now requires UTC conversion before grouping by date.
+- **Status**: Fixed. The new `test_activity_per_day_buckets_by_utc_date_whatever_the_session_time_zone` sets the session to UTC-12 and puts an event at 00:30 UTC; it fails on the old code (`0 == 1`) and passes with the fix, independent of the machine time zone. All 12 analytics tests pass.
 
 ---
 

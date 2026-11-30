@@ -123,9 +123,11 @@ def get_board_analytics_service(
         for uid, uname, username, cnt in member_rows
     ]
 
+    # Bucket by UTC calendar day, independent of the DB session time zone (R11).
+    utc_day = func.date(func.timezone('UTC', ActivityEventEntity.created_at))
     day_rows = (
         db.session.query(
-            func.date(ActivityEventEntity.created_at),
+            utc_day,
             func.count(ActivityEventEntity.id),
         )
         .outerjoin(CardEntity, CardEntity.id == ActivityEventEntity.entity_id)
@@ -135,7 +137,7 @@ def get_board_analytics_service(
             ActivityEventEntity.created_at < end_dt_excl,
             or_(ActivityEventEntity.entity_id.is_(None), CardEntity.deleted_at.is_(None)),
         )
-        .group_by(func.date(ActivityEventEntity.created_at))
+        .group_by(utc_day)
         .all()
     )
     day_counts = {str(d): int(cnt) for d, cnt in day_rows}

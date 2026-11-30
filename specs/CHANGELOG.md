@@ -585,7 +585,7 @@
 - **Guideline changes:** `frontend.md` FE-28 RULE and VERIFY: first fetch on mount.
 - **Task changes:** new task 24.1 (T-81); coverage rows R9.14 and R9.16.
 - **Implementation changes:** `frontend/hooks/useNotifications.ts`, `frontend/__tests__/useNotifications.test.tsx`, `frontend/e2e/notifications.spec.ts`, `frontend/e2e/helpers/seed.ts` and two helpers in `frontend/e2e/helpers/api.ts`.
-- **Bug fixes:** bell badge missing until the first poll (V-14 in `guidelines/VIOLATIONS.md`).
+- **Bug fixes:** bell badge missing until the first poll (V-13 in `guidelines/VIOLATIONS.md`).
 - **Breaking changes:** none.
 ### Reason
 - The badge is the only signal of a mention. Showing it 30 s late makes the feature look broken on every page load.
@@ -605,7 +605,7 @@
 - **Guideline changes:** `frontend.md` FE-28 RULE and VERIFY, FE-05 hook list. `structure.md` section 1 hook list.
 - **Task changes:** new task 24.2 (T-82); coverage row R9.18.
 - **Implementation changes:** new `frontend/hooks/useCardDetailModal.ts`; `frontend/components/card/CardItem.tsx`; tests `useCardDetailModal.test.tsx`, `CardItem.test.tsx`, `guest-mode.test.tsx` (mock adds `useSearchParams`); `frontend/e2e/deep-link.spec.ts`.
-- **Bug fixes:** deep link opens no Card (V-15 in `guidelines/VIOLATIONS.md`).
+- **Bug fixes:** deep link opens no Card (V-14 in `guidelines/VIOLATIONS.md`).
 - **Breaking changes:** none.
 ### Reason
 - Notifications, search and My Tasks all point at the Card. Without the modal, the user has to find the Card on the Board by hand.
@@ -625,7 +625,7 @@
 - **Guideline changes:** `database.md` DB-05 RULE: one `utc_now()` reading where readers compare the two timestamps.
 - **Task changes:** new task 24.3 (T-83); coverage row R8.14.
 - **Implementation changes:** `backend/app/blueprints/comments/service.py`; tests in `test_comments_service.py` and `test_comments_routes.py` (the edit route test now asserts `>`).
-- **Bug fixes:** new Comments labeled "edited" (V-16 in `guidelines/VIOLATIONS.md`).
+- **Bug fixes:** new Comments labeled "edited" (V-15 in `guidelines/VIOLATIONS.md`).
 - **Breaking changes:** none.
 ### Reason
 - The indicator tells readers that a Comment changed after it was posted. Showing it on every Comment makes it meaningless.
@@ -634,4 +634,24 @@
 - **Affected design components:** `create_comment_service`, `CardCommentEntity`.
 - **Affected tasks:** 18.8, new 24.3.
 - **Not done:** Comments already stored keep the microsecond gap and still show "edited". Correcting them needs a data update on the production database, which was not run.
+- **Not run:** not deployed.
+
+## V16 - 2026-12-01
+**Prompt**: Bug 1 of the project sweep: analytics `activity_per_day` groups events by the database session time zone instead of by UTC day. Fix it with a regression test, a CHANGELOG entry and a VIOLATIONS entry.
+**Before** (V15): `activity_per_day` used `date(created_at)`, which PostgreSQL evaluates in the session time zone; the response keys are UTC dates (R11.4). `test_analytics_sums_and_exclusions` failed (`0 == 2`) on a development database at `Asia/Bangkok`. Production runs at UTC, so production results were correct by coincidence.
+**After** (V16): events are grouped by `date(timezone('UTC', created_at))`. A deterministic test at session time zone UTC-12 fails on the old code and passes with the fix; `test_analytics_sums_and_exclusions` passes on every machine time zone.
+### Changes
+- **Specification changes:** none; R11.4 already requires UTC days.
+- **Design changes:** none.
+- **Guideline changes:** `database.md` DB-05 RULE: convert to UTC before grouping or comparing by date.
+- **Task changes:** new task 24.4 (T-84); coverage row R11.4.
+- **Implementation changes:** `backend/app/blueprints/analytics/service.py` (the fix was written by a parallel Kiro session and verified here); new test in `backend/tests/unit/analytics/test_analytics_service.py`.
+- **Bug fixes:** analytics day buckets depend on the session time zone (V-16 in `guidelines/VIOLATIONS.md`).
+- **Breaking changes:** none.
+### Reason
+- A database or connection pool with a non-UTC time zone would silently drop events from the analytics chart.
+### Impact
+- **Affected requirements:** R11.4.
+- **Affected design components:** `get_board_analytics_service`.
+- **Affected tasks:** 13.1, 13.2, new 24.4.
 - **Not run:** not deployed.
