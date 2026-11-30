@@ -9,6 +9,12 @@
 
 ## V2 - 2026-11-25
 
+**Prompt**: Not recorded in the original entry. The request is described under Reason.
+
+**Before** (V1): the initial requirements and design (see the V1 entry).
+
+**After** (V2): the changes listed under Changes below.
+
 ### Changes
 
 **Specification changes**
@@ -54,6 +60,12 @@
 
 ## V3 - 2026-11-25
 
+**Prompt**: Not recorded in the original entry. The request is described under Reason.
+
+**Before** (V2): the requirements as changed in V2.
+
+**After** (V3): the changes listed under Changes below.
+
 ### Changes
 
 **Specification changes** (`requirements.md` only; no criterion was renumbered)
@@ -95,6 +107,12 @@
 
 ## V4 - 2026-11-25
 
+**Prompt**: Not recorded in the original entry. The request is described under Reason.
+
+**Before** (V3): the requirements as changed in V3.
+
+**After** (V4): the changes listed under Changes below.
+
 ### Changes
 
 **Specification changes** (`requirements.md` only; no criterion was renumbered; the Introduction line "Version 2 (V2)" was left unchanged to keep the history unambiguous)
@@ -131,6 +149,12 @@
 - **Pending decisions:** OD-01 to OD-13 (unchanged).
 
 ## V5 - 2026-11-25
+
+**Prompt**: Not recorded in the original entry. The request is described under Reason.
+
+**Before** (V4): the requirements as changed in V4.
+
+**After** (V5): the changes listed under Changes below.
 
 ### Changes
 
@@ -529,3 +553,24 @@
 - **Affected design components:** D-01, D-04 to D-08.
 - **Affected tasks:** 3.1 to 3.4, 8.1, 8.5, 10.1, 10.8, 10.10, 11.1, 11.5, 18.4, 18.7, Notes, "Approved decisions (V11)", "Manual steps outside the task list", coverage row R26.3.
 - **Not run:** no test, migration, check or deployment was run for this entry. The availability of `pg_trgm` on Railway is NOT confirmed.
+
+## V12 - 2026-12-01
+**Prompt**: The user asked for the Python runtime version in the steering files and the README to be changed to 3.14, and for every remaining Python 3.12 rule to be changed as well. No requirement, route, schema or behavior changed.
+**Before** (V11): `tech.md` section 1, `README.md` (Technologies table and "Run locally"), `design.md` (Tech stack paragraph) and `tasks.md` (task 1.1, `runtime.txt`) named Python 3.12. The repository already ran on 3.14.5 (`backend/.python-version` and `backend/runtime.txt`), and the backend suite was last run on 3.14.5 (651 of 652 passed, 99.06% coverage; the one failure is unrelated to the version, see the sweep findings).
+**After** (V12): all four documents name Python 3.14. The exact pin stays in `backend/.python-version` and `backend/runtime.txt` (3.14.5).
+### Changes
+- **Specification changes:** none to `requirements.md`.
+- **Design changes:** `design.md` Tech stack paragraph: Python 3.12 to 3.14.
+- **Task changes:** `tasks.md` task 1.1: `runtime.txt` with Python 3.14 (no renumbering, no status change).
+- **Steering changes:** `tech.md` section 1 Runtime row: Python 3.12 to 3.14, as the row itself requires a CHANGELOG entry for a runtime change.
+- **Documentation changes:** `README.md` Technologies table and "Run locally" requirements.
+- **Implementation changes:** none in this entry.
+- **Bug fixes:** none.
+- **Breaking changes:** none.
+### Reason
+- The documents contradicted the repository. The code, `.python-version`, `runtime.txt` and the test runs use 3.14.5.
+### Impact
+- **Affected requirements:** none.
+- **Affected design components:** Tech stack paragraph.
+- **Affected tasks:** 1.1.
+- **Not run:** the deployed Python version on the hosting platform was not checked. `runtime.txt` is a Heroku-style file, so confirm that the host honors it or set its Python version variable.
