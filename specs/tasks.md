@@ -497,6 +497,11 @@ This plan implements Sevy from requirements.md (V11) and design.md (D-01 and D-0
     - Jest: `useCardDetailModal.test.tsx` (8 tests), `CardItem.test.tsx` (4 tests). Playwright `e2e/deep-link.spec.ts`: notification click, direct URL with close and reload, search result opened twice.
     - Files: frontend/hooks/useCardDetailModal.ts, frontend/components/card/CardItem.tsx, frontend/__tests__/useCardDetailModal.test.tsx, frontend/__tests__/CardItem.test.tsx, frontend/__tests__/guest-mode.test.tsx, frontend/e2e/deep-link.spec.ts
     - _Requirements: 9.18_
+- [x] 24.3 Give a new Comment equal `created_at` and `updated_at` (T-83)
+    - `create_comment_service` sets both columns from one `utc_now()` reading, so the "edited" indicator appears only after an edit (R8.14, DB-05).
+    - Tests: a new Comment has equal timestamps (service and route); the edit route returns `updated_at > created_at`.
+    - Files: backend/app/blueprints/comments/service.py, backend/tests/unit/comments/test_comments_service.py, backend/tests/unit/comments/test_comments_routes.py
+    - _Requirements: 8.14_
 ## Notes
 
 - Requirement 28 mapping: every service function has at least one success and one failure test (R28.1, tasks 5.2, 6.2, 8.5, 9.2, 10.10, 11.5, 12.2, 13.2, 14.3); comments tests cover 201, 400, 401 and 403 (R28.2, task 12.2); RTL tests cover BaseButton, BaseBadge, BaseModal, useDragAndDrop, useNotifications and useDebouncedValue (R28.3, tasks 17.1, 17.2, 17.4, 17.5). Nothing here was run.
@@ -874,6 +879,12 @@ This plan implements Sevy from requirements.md (V11) and design.md (D-01 and D-0
       "tasks": [
         "24.2"
       ]
+    },
+    {
+      "id": 56,
+      "tasks": [
+        "24.3"
+      ]
     }
   ]
 }
@@ -1041,7 +1052,7 @@ Generated from requirements.md by script. A cell lists task numbers (Kiro checkl
 | R8.11 | 12.1, 12.2 | - |
 | R8.12 | 12.1, 12.2 | - |
 | R8.13 | 18.8 | - |
-| R8.14 | 18.8 | - |
+| R8.14 | 18.8, 24.3 | - |
 | R8.15 | 18.8 | - |
 | R8.16 | 18.8 | - |
 | R8.17 | 12.3 | - |

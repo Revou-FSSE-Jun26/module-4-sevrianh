@@ -29,6 +29,13 @@ def test_create_comment_service_stores_comment_and_activity(world, db_session):
     assert db_session.query(ActivityEventEntity).count() == 1
 
 
+def test_create_comment_service_sets_equal_created_and_updated_at(world, db_session):
+    # A new Comment is not edited (R8.14): both timestamps come from one clock reading.
+    comment = create_comment_service(world.card.id, {'content': 'Fresh'}, world.member.id)
+    db_session.expire_all()
+    assert comment.updated_at == comment.created_at
+
+
 def test_create_comment_service_accepts_reply_on_same_card(world):
     parent = create_comment_service(world.card.id, {'content': 'Parent'}, world.admin.id)
     reply = create_comment_service(

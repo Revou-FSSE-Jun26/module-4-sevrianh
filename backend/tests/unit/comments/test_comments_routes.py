@@ -135,7 +135,15 @@ def test_update_comment_route_returns_200_and_edit_indicator(client, world, auth
     assert resp.status_code == 200
     data = resp.get_json()['data']
     assert data['content'] == 'new'
-    assert data['updated_at'] >= data['created_at']
+    assert data['updated_at'] > data['created_at']
+
+
+def test_create_comment_route_returns_no_edit_indicator(client, world, auth):
+    # R8.14: the "edited" indicator depends on updated_at > created_at; a new Comment has neither.
+    resp = client.post(_url(world.card), json={'content': 'fresh'}, headers=auth(world.member))
+    assert resp.status_code == 201
+    data = resp.get_json()['data']
+    assert data['updated_at'] == data['created_at']
 
 
 def test_update_comment_route_returns_403_for_non_author_including_admin(

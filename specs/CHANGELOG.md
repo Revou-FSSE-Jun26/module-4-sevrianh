@@ -614,3 +614,24 @@
 - **Affected design components:** D-03, `CardItem`, `useCardDetailModal`.
 - **Affected tasks:** new 24.2.
 - **Not run:** not deployed; the Playwright check ran against the local stack, not the production URL.
+
+## V15 - 2026-12-01
+**Prompt**: Bug 4 of the project sweep: every new Comment shows the "edited" indicator. Fix it with a regression test, a CHANGELOG entry and a VIOLATIONS entry.
+**Before** (V14): `created_at` and `updated_at` of `card_comments` came from two separate `utc_now` column defaults, so a new Comment had `updated_at` 4 to 5 microseconds after `created_at`, and the Card Detail Modal labeled it "edited" (R8.14). Seen on the live site.
+**After** (V15): `create_comment_service` sets both columns from one `utc_now()` reading, so a new Comment has equal timestamps and no indicator. Two new tests fail on the old code and pass with the fix; all 50 comments tests pass.
+### Changes
+- **Specification changes:** none; R8.14 already defines the indicator.
+- **Design changes:** none.
+- **Guideline changes:** `database.md` DB-05 RULE: one `utc_now()` reading where readers compare the two timestamps.
+- **Task changes:** new task 24.3 (T-83); coverage row R8.14.
+- **Implementation changes:** `backend/app/blueprints/comments/service.py`; tests in `test_comments_service.py` and `test_comments_routes.py` (the edit route test now asserts `>`).
+- **Bug fixes:** new Comments labeled "edited" (V-16 in `guidelines/VIOLATIONS.md`).
+- **Breaking changes:** none.
+### Reason
+- The indicator tells readers that a Comment changed after it was posted. Showing it on every Comment makes it meaningless.
+### Impact
+- **Affected requirements:** R8.14.
+- **Affected design components:** `create_comment_service`, `CardCommentEntity`.
+- **Affected tasks:** 18.8, new 24.3.
+- **Not done:** Comments already stored keep the microsecond gap and still show "edited". Correcting them needs a data update on the production database, which was not run.
+- **Not run:** not deployed.

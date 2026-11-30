@@ -117,6 +117,13 @@ Guideline IDs: `TC-nn` and `ST-nn` are in `.kiro/steering/tech.md` and `structur
 - **The Fix**: `hooks/useCardDetailModal.ts` owns the open state of a Card's modal, opens it when `card` equals the Card id (also after a soft navigation on the same Board), and removes only `card` on close. `CardItem` uses it. FE-28 and FE-05 now name the hook, and R9.18 states the behavior.
 - **Status**: Fixed. `CardItem.test.tsx` fails 2 of 4 on the old code and passes 4 of 4 with the fix; `useCardDetailModal.test.tsx` passes 8 of 8. Playwright `e2e/deep-link.spec.ts` fails 3 of 3 on the old code (URL reaches `?card=`, no dialog) and passes 3 of 3 with the fix, run against a local stack.
 
+### V-16
+- **Guideline ID**: `DB-05` (guideline gap) and requirement `R8.14`
+- **File and Line**: `backend/app/blueprints/comments/service.py:42` (the `CardCommentEntity(...)` insert, before the fix); `backend/app/models/card_comment.py:11` (the two `utc_now` column defaults)
+- **What the AI Produced**: The model follows the DB-05 example: `created_at` and `updated_at` each have `default=utc_now`. SQLAlchemy calls the two defaults separately, so every new Comment had `updated_at` a few microseconds after `created_at`. `CommentItem` shows "edited" when `updated_at > created_at` (R8.14), so every new Comment was labeled edited. Found on the live site. The route test only asserted `updated_at >= created_at` after an edit and never checked a new Comment.
+- **The Fix**: `create_comment_service` sets `created_at` and `updated_at` from one `utc_now()` reading. DB-05 now requires one reading where readers compare the two values. The edit route test now asserts `>`, and two tests assert equality for a new Comment.
+- **Status**: Fixed for new Comments. `test_create_comment_service_sets_equal_created_and_updated_at` and `test_create_comment_route_returns_no_edit_indicator` fail on the old code (gaps of 4 and 5 microseconds) and pass with the fix; all 50 comments tests pass. Comments already stored keep their gap and still show "edited"; a data fix is not applied (see V15).
+
 ---
 
 ## Before / after metrics

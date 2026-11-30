@@ -39,11 +39,16 @@ def create_comment_service(card_id: Any, data: dict[str, Any], user_id: Any) -> 
         if parent is None or parent.card_id != card.id:
             raise ValidationError('Parent comment must belong to the same card.')
 
+    # One clock reading for both columns: two separate column defaults differ by microseconds,
+    # and the Frontend would show a new Comment as "edited" (R8.14).
+    now = utc_now()
     comment = CardCommentEntity(
         card_id=card.id,
         author_id=user_uuid,
         parent_comment_id=to_uuid(parent_id) if parent_id is not None else None,
         content=data['content'],
+        created_at=now,
+        updated_at=now,
     )
     db.session.add(comment)
     db.session.flush()
