@@ -2,7 +2,10 @@
 
 Sevy is a Trello-like task management web application built through a disciplined, spec-driven AI workflow. A **Team** owns **Boards**. Team members organise work as **Columns** and **Cards**, move Cards between Columns with drag-and-drop, discuss Cards in threaded Comments, get notified when they are `@mentioned`, and track the Cards assigned to them. Team Admins also manage membership and Invite Links and read Board analytics. An outsider can view one Board read-only through an Invite Link.
 
-The project has two apps: a Flask + PostgreSQL API (`backend/`) and a Next.js frontend (`frontend/`). Both are designed for public deployment (Railway and Vercel).
+The project has two apps: a Flask + PostgreSQL API (`backend/`) and a Next.js frontend (`frontend/`). Both are designed for public deployment (Render and Vercel).
+
+Render API URL : https://sevytask-be.onrender.com/
+Vercel frontend URL : https://sevykanban-swart.vercel.app/
 
 ## Status at a glance
 
@@ -10,7 +13,7 @@ The project has two apps: a Flask + PostgreSQL API (`backend/`) and a Next.js fr
 |---|---|
 | Spec set (`specs/`) and guidelines (`guidelines/`) | Written and kept in sync (requirements V11) |
 | Backend API and frontend app | Implemented, verified locally (see [Verified results](#verified-results)) |
-| Public API URL (Railway) | **Not deployed yet.** URL: _to be added after deployment_ |
+| Public API URL (Render) | **Not deployed yet.** URL: _to be added after deployment_ |
 | Public frontend URL (Vercel) | **Not deployed yet.** URL: _to be added after deployment_ |
 | Playwright run against the live URL | **Not run**, because no live URL exists |
 | NFR-01 latency on the deployed API | **Not measured** (one local run only, see [Non-functional requirements](#non-functional-requirements)) |
@@ -41,7 +44,7 @@ The full permission table is Requirement 2 in `specs/requirements.md`.
 
 ### Non-functional requirements
 
-- **NFR-01, performance.** Target: P95 response time of 300 ms or less with 200 concurrent users on one Board (5 Columns, 50 Cards), measured at the API server over 10 minutes. **Status: measured locally only, not on Railway.** One local run (Flask development server, local PostgreSQL, same machine as the load generator) gave P95 58.21 ms with 0 errors in 42,328 requests. That run says nothing about the deployed Gunicorn setup, so the production figure is still "not measured". Method, environment and result: `backend/tests/load/RESULTS.md`.
+- **NFR-01, performance.** Target: P95 response time of 300 ms or less with 200 concurrent users on one Board (5 Columns, 50 Cards), measured at the API server over 10 minutes. **Status: measured locally only, not on Render.** One local run (Flask development server, local PostgreSQL, same machine as the load generator) gave P95 58.21 ms with 0 errors in 42,328 requests. That run says nothing about the deployed Gunicorn setup, so the production figure is still "not measured". Method, environment and result: `backend/tests/load/RESULTS.md`.
 - **NFR-02, reliability and data integrity.** Every input is validated by Marshmallow before the service runs. Concurrent Card moves and edits are serialised with `SELECT ... FOR UPDATE`. Cards and Comments are soft-deleted. Every response is either `{ "data": ... }` or `{ "error": "<string>" }`.
 - **NFR-03, security.** Passwords are hashed, tokens expire after 60 minutes, and every route except register, login, health and the two Guest read endpoints answers 401 without a valid token.
 - **NFR-04, responsive layout.** Every page is designed to be usable at 375, 768 and 1280 px without horizontal page scroll.
@@ -56,7 +59,7 @@ The project followed one order: brief, specs, guidelines, code, review, tests, d
 4. **Code generation and review.** Kiro generated the Blueprints (routes, services, schemas), models, migrations, pages, components and hooks task by task from `tasks.md`. Each result was reviewed against the guidelines and checked with `flake8`, `eslint`, `tsc` and the test suites.
 5. **Violations.** Where generated code broke a guideline, the finding, the guideline ID, the file and line, and the fix were written to `guidelines/VIOLATIONS.md`. Fixed entries state how the fix was verified. Open entries are listed as open.
 6. **Tests and documentation with Claude Code.** Claude Code was used to generate and refine the test suites (pytest, Jest, Playwright) and to write documentation such as this README, always checked against the guidelines and run before being accepted.
-7. **Deployment.** Planned: Railway for the API and PostgreSQL, Vercel for the frontend, with `flask db upgrade` as the release step. Not done yet, see [Status at a glance](#status-at-a-glance).
+7. **Deployment.** Planned: Render for the API and PostgreSQL, Vercel for the frontend, with `flask db upgrade` as the release step. Not done yet, see [Status at a glance](#status-at-a-glance).
 
 ## Features implemented
 
@@ -78,7 +81,7 @@ The project followed one order: brief, specs, guidelines, code, review, tests, d
 | Database | PostgreSQL 16 or newer (UUID keys, FLOAT ordering, partial unique indexes, `pg_trgm` trigram index) |
 | Testing | pytest + pytest-cov, Jest + React Testing Library, Playwright |
 | Code quality | Flake8, ESLint, Prettier, `tsc --noEmit` |
-| Deployment (planned) | Railway (API + PostgreSQL), Vercel (frontend) |
+| Deployment (planned) | Render (API + PostgreSQL), Vercel (frontend) |
 | AI tools | Kiro (specs, guidelines, code), Claude Code (tests, documentation) |
 
 ## Repository layout
@@ -202,7 +205,7 @@ Known open items are listed in [guidelines/VIOLATIONS.md](guidelines/VIOLATIONS.
 
 | Part | Platform | Release step | Public URL |
 |---|---|---|---|
-| API + PostgreSQL | Railway | `flask db upgrade` (from `backend/Procfile`), then `gunicorn "app:create_app()" --workers 2` | _not deployed yet_ |
+| API + PostgreSQL | Render | `flask db upgrade` (from `backend/Procfile`), then `gunicorn "app:create_app()" --workers 2` | _not deployed yet_ |
 | Frontend | Vercel | `next build` | _not deployed yet_ |
 
 Checks to run after deployment:
@@ -211,7 +214,7 @@ Checks to run after deployment:
 curl -s -o /dev/null -w "%{http_code}" https://<api-url>/api/health     # expect 200
 ```
 
-Also confirm that `CREATE EXTENSION IF NOT EXISTS pg_trgm;` succeeds on the Railway database, because the title-search index depends on it and its availability there is not confirmed.
+Also confirm that `CREATE EXTENSION IF NOT EXISTS pg_trgm;` succeeds on the Render database, because the title-search index depends on it and its availability there is not confirmed.
 
 ## Screenshots
 
